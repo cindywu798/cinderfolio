@@ -1,0 +1,350 @@
+[
+  {
+    "episode_num": 1,
+    "slug": "fable_kalman_filter",
+    "title": "The Helmsman in the Midnight Fog",
+    "hook": "Settle into the quiet sound of midnight rain on wooden planks and drift through a gentle maritime fable.\nHidden inside the old helmsman's single chalk circle is one of the most celebrated algorithms in modern engineering — see if you recognize it before the soft reveal near the end, followed by calming rain to help you sleep.",
+    "chapters": [
+      [
+        "0:00",
+        "I · Rain on the Harbour"
+      ],
+      [
+        "0:23",
+        "II · A Single Chalk Ring"
+      ],
+      [
+        "0:57",
+        "III · Drifting Currents"
+      ],
+      [
+        "1:22",
+        "IV · The Widening Halo"
+      ],
+      [
+        "1:45",
+        "V · Lantern in the Mist"
+      ],
+      [
+        "2:09",
+        "VI · The Brass Calipers"
+      ],
+      [
+        "2:45",
+        "VII · The Empty Shelf"
+      ],
+      [
+        "3:28",
+        "VIII · Dawn in the Channel"
+      ],
+      [
+        "3:43",
+        "The Reveal"
+      ],
+      [
+        "4:12",
+        "Core Mechanism"
+      ],
+      [
+        "4:47",
+        "Metaphor Map"
+      ]
+    ],
+    "mp3_filename": "ep01_fable_kalman_filter.mp3",
+    "size_bytes": 6028574,
+    "duration_sec": 376.74,
+    "youtube_url": "https://youtu.be/IksCci7X_v4",
+    "pub_timestamp": 1798264800,
+    "pub_date_rfc2822": "Sat, 26 Dec 2026 06:00:00 +0000"
+  },
+  {
+    "episode_num": 2,
+    "slug": "fable_renormalization_group",
+    "title": "The Three Weavers of the Shrinking Glass",
+    "hook": "Unwind to soft rain over a quiet mountain courtyard and follow three weavers whose radically different looms mysteriously produce the exact same tapestry when viewed from afar.\nCan you name the Nobel Prize-winning idea in theoretical physics hidden inside their shrinking glass before the gentle reveal near the end? Stay through the peaceful rain tail to drift right off to sleep.",
+    "chapters": [
+      [
+        "0:00",
+        "I · Rain in the Weaver's Courtyard"
+      ],
+      [
+        "0:23",
+        "II · Three Secret Stitches"
+      ],
+      [
+        "0:50",
+        "III · Too Cold, Too Warm"
+      ],
+      [
+        "1:13",
+        "IV · The Poised Threshold"
+      ],
+      [
+        "1:42",
+        "V · The Brass Reducing Glass"
+      ],
+      [
+        "2:04",
+        "VI · Merging the Fine Grain"
+      ],
+      [
+        "2:27",
+        "VII · Three Identical Skies"
+      ],
+      [
+        "2:50",
+        "VIII · Clouds at Sunrise"
+      ],
+      [
+        "3:09",
+        "The Reveal"
+      ],
+      [
+        "3:39",
+        "Core Mechanism"
+      ],
+      [
+        "4:12",
+        "Metaphor Map"
+      ]
+    ],
+    "mp3_filename": "ep02_fable_renormalization_group.mp3",
+    "size_bytes": 5442193,
+    "duration_sec": 340.09,
+    "youtube_url": "",
+    "pub_timestamp": 1798268400,
+    "pub_date_rfc2822": "Sat, 26 Dec 2026 07:00:00 +0000"
+  },
+  {
+    "episode_num": 3,
+    "slug": "fable_reverse_sde",
+    "title": "The Ink Painter of the Still Pond",
+    "hook": "Listen to gentle rain over a mountain courtyard stone basin as a quiet ink master teaches his apprentice how to coax a vanished painting back out of murky grey water.\nCan you guess the core mathematical engine powering modern generative AI hidden inside his bamboo brush before the reveal? Drift smoothly into sleep with our rain soundscape at the end.",
+    "chapters": [
+      [
+        "0:00",
+        "I · The Courtyard Basin"
+      ],
+      [
+        "0:25",
+        "II · The Blooming Drop"
+      ],
+      [
+        "0:47",
+        "III · Only Grey Fog Remains"
+      ],
+      [
+        "1:09",
+        "IV · The Lantern Notes"
+      ],
+      [
+        "1:36",
+        "V · Sensing the Golden Tilt"
+      ],
+      [
+        "2:04",
+        "VI · The Restless Splash"
+      ],
+      [
+        "2:23",
+        "VII · Following Time Backward"
+      ],
+      [
+        "2:52",
+        "VIII · Dawn From Still Water"
+      ],
+      [
+        "3:09",
+        "The Reveal"
+      ],
+      [
+        "3:39",
+        "Core Mechanism"
+      ],
+      [
+        "4:15",
+        "Metaphor Map"
+      ]
+    ],
+    "mp3_filename": "ep03_fable_reverse_sde.mp3",
+    "size_bytes": 5471436,
+    "duration_sec": 341.92,
+    "youtube_url": "",
+    "pub_timestamp": 1798272000,
+    "pub_date_rfc2822": "Sat, 26 Dec 2026 08:00:00 +0000"
+  },
+  {
+    "episode_num": 4,
+    "slug": "fable_sheaf_cohomology",
+    "title": "The Watchmen of the Ring Wall",
+    "hook": "Settle into the gentle rainfall over a lantern-lit circular city wall, where every watchman's map agrees perfectly with his neighbour's — yet when stitched into a full circle, the two ends mysteriously refuse to meet.\nCan you identify the celebrated concept in algebraic topology and modern geometry hidden inside this paradox before the soft reveal? Drift off afterward with calming midnight rain.",
+    "chapters": [
+      [
+        "0:00",
+        "I · The Ringed Valley"
+      ],
+      [
+        "0:25",
+        "II · Six Local Scrolls"
+      ],
+      [
+        "0:45",
+        "III · Perfect Agreement on Every Seam"
+      ],
+      [
+        "1:10",
+        "IV · The Council Table"
+      ],
+      [
+        "1:33",
+        "V · Stitching the Circle"
+      ],
+      [
+        "1:55",
+        "VI · The Spiral That Refuses to Close"
+      ],
+      [
+        "2:21",
+        "VII · No One Was Wrong"
+      ],
+      [
+        "2:46",
+        "VIII · The Golden Helix at Dawn"
+      ],
+      [
+        "3:02",
+        "The Reveal"
+      ],
+      [
+        "3:34",
+        "Core Mechanism"
+      ],
+      [
+        "4:09",
+        "Metaphor Map"
+      ]
+    ],
+    "mp3_filename": "ep04_fable_sheaf_cohomology.mp3",
+    "size_bytes": 5304245,
+    "duration_sec": 331.47,
+    "youtube_url": "",
+    "pub_timestamp": 1798275600,
+    "pub_date_rfc2822": "Sat, 26 Dec 2026 09:00:00 +0000"
+  },
+  {
+    "episode_num": 5,
+    "slug": "fable_yoneda_lemma",
+    "title": "The Sealed Lantern Behind the Screen",
+    "hook": "Drift to gentle rain outside a candlelit silk pavilion, where a luminous treasure remains forever hidden behind a folding screen — yet an old sage proves we can know its exact essence purely from how every bell, mirror, and ripple in the hall responds to it.\nCan you guess the crown jewel of category theory hidden in this bedtime fable before the soft reveal?",
+    "chapters": [
+      [
+        "0:00",
+        "I · The Silk Screen"
+      ],
+      [
+        "0:26",
+        "II · The Whispering Scholars"
+      ],
+      [
+        "0:50",
+        "III · The Quiet Brass Bell"
+      ],
+      [
+        "1:15",
+        "IV · Echoes Across the Hall"
+      ],
+      [
+        "1:41",
+        "V · The Ring of All Witnesses"
+      ],
+      [
+        "2:07",
+        "VI · Two Veils Over Still Water"
+      ],
+      [
+        "2:32",
+        "VII · The Mirror of Pure Reflection"
+      ],
+      [
+        "3:01",
+        "VIII · Dawn Over the Luminous Web"
+      ],
+      [
+        "3:20",
+        "The Reveal"
+      ],
+      [
+        "3:51",
+        "Core Mechanism"
+      ],
+      [
+        "4:20",
+        "Metaphor Map"
+      ]
+    ],
+    "mp3_filename": "ep05_fable_yoneda_lemma.mp3",
+    "size_bytes": 5590979,
+    "duration_sec": 349.39,
+    "youtube_url": "",
+    "pub_timestamp": 1798279200,
+    "pub_date_rfc2822": "Sat, 26 Dec 2026 10:00:00 +0000"
+  },
+  {
+    "episode_num": 6,
+    "slug": "fable_optimal_transport",
+    "title": "The Stone Caravans of the Snow Pass",
+    "hook": "Unwind to soft rain over a snow-dusted mountain pass, where village elders struggle to haul heavy boulders into distant valley hollows — until a quiet travelling merchant solves the entire routing puzzle without drawing a single map, using only simple wooden price stakes.\nCan you guess the Nobel- and Fields-honored theory hidden in his wooden stakes before the reveal?",
+    "chapters": [
+      [
+        "0:00",
+        "I · Stones After the Thaw"
+      ],
+      [
+        "0:25",
+        "II · The Tangled Clay Map"
+      ],
+      [
+        "0:50",
+        "III · Heavy Carts in the Snow"
+      ],
+      [
+        "1:13",
+        "IV · The Travelling Merchant"
+      ],
+      [
+        "1:38",
+        "V · Wooden Stakes of Fair Price"
+      ],
+      [
+        "2:03",
+        "VI · By the Evening Fire"
+      ],
+      [
+        "2:32",
+        "VII · Caravans Without Crossings"
+      ],
+      [
+        "2:59",
+        "VIII · Terraced Green Valleys"
+      ],
+      [
+        "3:16",
+        "The Reveal"
+      ],
+      [
+        "3:51",
+        "Core Mechanism"
+      ],
+      [
+        "4:28",
+        "Metaphor Map"
+      ]
+    ],
+    "mp3_filename": "ep06_fable_optimal_transport.mp3",
+    "size_bytes": 5648237,
+    "duration_sec": 352.97,
+    "youtube_url": "",
+    "pub_timestamp": 1798282800,
+    "pub_date_rfc2822": "Sat, 26 Dec 2026 11:00:00 +0000"
+  }
+]

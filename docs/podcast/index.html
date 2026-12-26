@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleep Science Fables · Podcast &amp; RSS — Cinderfolio</title>
+  <meta name="description" content="Spoiler-free bedtime allegories of graduate-level science, math &amp; AI with gentle rain" />
+  <link rel="alternate" type="application/rss+xml" title="Sleep Science Fables · Soft Spoken ASMR" href="https://cindywu798.github.io/cinderfolio/podcast/feed.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c1018;
+      --surface: #141a26;
+      --border: rgba(228, 192, 118, 0.24);
+      --gold: #e4c076;
+      --ivory: #f4eee1;
+      --muted: #a6b0c3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #172033 0%, var(--bg) 62%);
+      color: var(--ivory);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 72px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; font-size: 0.92rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: rgba(20, 26, 38, 0.84);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 32px;
+    }
+    .cover { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; }
+    .eyebrow { color: var(--gold); font-size: 0.78rem; letter-spacing: 0.14em; font-weight: 700; text-transform: uppercase; }
+    h1 { font-family: 'Newsreader', Georgia, serif; font-size: 2.15rem; margin: 6px 0 10px; line-height: 1.15; }
+    .lead { color: var(--muted); margin: 0 0 18px; font-size: 0.97rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 0.88rem;
+      border: 1px solid var(--border); background: #1c2436; color: var(--ivory); cursor: pointer;
+    }
+    .btn-gold { background: var(--gold); color: #12151d; border-color: var(--gold); }
+    .btn-gold:hover { opacity: 0.92; text-decoration: none; }
+    .rss-box {
+      margin-top: 14px; padding: 10px 14px; border-radius: 10px;
+      background: #0d121c; border: 1px solid rgba(255,255,255,0.08);
+      font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.82rem;
+      color: var(--muted); word-break: break-all;
+    }
+    .episodes { display: grid; gap: 18px; }
+    .ep-card {
+      background: rgba(20, 26, 38, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+    .ep-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .ep-badge {
+      color: var(--gold); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.12em;
+      padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border);
+    }
+    .ep-meta { color: var(--muted); font-size: 0.84rem; }
+    .ep-card h2 { font-family: 'Newsreader', Georgia, serif; font-size: 1.45rem; margin: 4px 0 8px; }
+    .ep-desc { color: var(--muted); margin: 0 0 14px; font-size: 0.94rem; }
+    audio { width: 100%; margin: 6px 0 12px; border-radius: 999px; }
+    .ep-links { display: flex; gap: 18px; font-size: 0.86rem; font-weight: 500; }
+    footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    @media (max-width: 680px) {
+      .hero { grid-template-columns: 1fr; text-align: left; }
+      .cover { max-width: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="../">← Back to Cinderfolio Studio</a>
+      <a href="https://www.youtube.com/@sleepsciencefables" target="_blank" rel="noopener">YouTube @sleepsciencefables ↗</a>
+    </nav>
+
+    <section class="hero">
+      <img class="cover" src="./cover.jpg" alt="Sleep Science Fables Podcast Cover" />
+      <div>
+        <div class="eyebrow">Free Audio Podcast · 6 Episodes</div>
+        <h1>Sleep Science Fables</h1>
+        <p class="lead">
+          Spoiler-free English bedtime allegories of graduate-level physics, math, and AI —
+          softly spoken over gentle stereo rain, with an uninterrupted rain tail so you can drift off screen-free.
+        </p>
+        <div class="cta-row">
+          <button class="btn btn-gold" id="copyRss" type="button">Copy RSS Feed URL</button>
+          <a class="btn" href="./feed.xml">Open feed.xml</a>
+          <a class="btn" href="https://www.youtube.com/@sleepsciencefables" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+        <div class="rss-box" id="rssUrl">https://cindywu798.github.io/cinderfolio/podcast/feed.xml</div>
+      </div>
+    </section>
+
+    <section class="episodes" aria-label="Podcast Episodes">
+      
+        <article class="ep-card" id="fable_optimal_transport">
+          <div class="ep-top">
+            <span class="ep-badge">EPISODE 06</span>
+            <span class="ep-meta">5:53 · 5.4 MB · Soft Rain ASMR</span>
+          </div>
+          <h2>The Stone Caravans of the Snow Pass</h2>
+          <p class="ep-desc">Unwind to soft rain over a snow-dusted mountain pass, where village elders struggle to haul heavy boulders into distant valley hollows — until a quiet travelling merchant solves the entire routing puzzle without drawing a single map, using only simple wooden price stakes.</p>
+          <audio controls preload="none" src="./episodes/ep06_fable_optimal_transport.mp3"></audio>
+          <div class="ep-links">
+            <a href="./episodes/ep06_fable_optimal_transport.mp3" download>Download MP3</a>
+            <a href="https://www.youtube.com/@sleepsciencefables" target="_blank" rel="noopener">Visit @sleepsciencefables ↗</a>
+          </div>
+        </article>
+        <article class="ep-card" id="fable_yoneda_lemma">
+          <div class="ep-top">
+            <span class="ep-badge">EPISODE 05</span>
+            <span class="ep-meta">5:49 · 5.3 MB · Soft Rain ASMR</span>
+          </div>
+          <h2>The Sealed Lantern Behind the Screen</h2>
+          <p class="ep-desc">Drift to gentle rain outside a candlelit silk pavilion, where a luminous treasure remains forever hidden behind a folding screen — yet an old sage proves we can know its exact essence purely from how every bell, mirror, and ripple in the hall responds to it.</p>
+          <audio controls preload="none" src="./episodes/ep05_fable_yoneda_lemma.mp3"></audio>
+          <div class="ep-links">
+            <a href="./episodes/ep05_fable_yoneda_lemma.mp3" download>Download MP3</a>
+            <a href="https://www.youtube.com/@sleepsciencefables" target="_blank" rel="noopener">Visit @sleepsciencefables ↗</a>
+          </div>
+        </article>
+        <article class="ep-card" id="fable_sheaf_cohomology">
+          <div class="ep-top">
+            <span class="ep-badge">EPISODE 04</span>
+            <span class="ep-meta">5:31 · 5.1 MB · Soft Rain ASMR</span>
+          </div>
+          <h2>The Watchmen of the Ring Wall</h2>
+          <p class="ep-desc">Settle into the gentle rainfall over a lantern-lit circular city wall, where every watchman&#x27;s map agrees perfectly with his neighbour&#x27;s — yet when stitched into a full circle, the two ends mysteriously refuse to meet.</p>
+          <audio controls preload="none" src="./episodes/ep04_fable_sheaf_cohomology.mp3"></audio>
+          <div class="ep-links">
+            <a href="./episodes/ep04_fable_sheaf_cohomology.mp3" download>Download MP3</a>
+            <a href="https://www.youtube.com/@sleepsciencefables" target="_blank" rel="noopener">Visit @sleepsciencefables ↗</a>
+          </div>
+        </article>
+        <article class="ep-card" id="fable_reverse_sde">
+          <div class="ep-top">
+            <span class="ep-badge">EPISODE 03</span>
+            <span class="ep-meta">5:42 · 5.2 MB · Soft Rain ASMR</span>
+          </div>
+          <h2>The Ink Painter of the Still Pond</h2>
+          <p class="ep-desc">Listen to gentle rain over a mountain courtyard stone basin as a quiet ink master teaches his apprentice how to coax a vanished painting back out of murky grey water.</p>
+          <audio controls preload="none" src="./episodes/ep03_fable_reverse_sde.mp3"></audio>
+          <div class="ep-links">
+            <a href="./episodes/ep03_fable_reverse_sde.mp3" download>Download MP3</a>
+            <a href="https://www.youtube.com/@sleepsciencefables" target="_blank" rel="noopener">Visit @sleepsciencefables ↗</a>
+          </div>
+        </article>
+        <article class="ep-card" id="fable_renormalization_group">
+          <div class="ep-top">
+            <span class="ep-badge">EPISODE 02</span>
+            <span class="ep-meta">5:40 · 5.2 MB · Soft Rain ASMR</span>
+          </div>
+          <h2>The Three Weavers of the Shrinking Glass</h2>
+          <p class="ep-desc">Unwind to soft rain over a quiet mountain courtyard and follow three weavers whose radically different looms mysteriously produce the exact same tapestry when viewed from afar.</p>
+          <audio controls preload="none" src="./episodes/ep02_fable_renormalization_group.mp3"></audio>
+          <div class="ep-links">
+            <a href="./episodes/ep02_fable_renormalization_group.mp3" download>Download MP3</a>
+            <a href="https://www.youtube.com/@sleepsciencefables" target="_blank" rel="noopener">Visit @sleepsciencefables ↗</a>
+          </div>
+        </article>
+        <article class="ep-card" id="fable_kalman_filter">
+          <div class="ep-top">
+            <span class="ep-badge">EPISODE 01</span>
+            <span class="ep-meta">6:17 · 5.7 MB · Soft Rain ASMR</span>
+          </div>
+          <h2>The Helmsman in the Midnight Fog</h2>
+          <p class="ep-desc">Settle into the quiet sound of midnight rain on wooden planks and drift through a gentle maritime fable.</p>
+          <audio controls preload="none" src="./episodes/ep01_fable_kalman_filter.mp3"></audio>
+          <div class="ep-links">
+            <a href="./episodes/ep01_fable_kalman_filter.mp3" download>Download MP3</a>
+            <a href="https://youtu.be/IksCci7X_v4" target="_blank" rel="noopener">Watch HD Video on YouTube ↗</a>
+          </div>
+        </article>
+    </section>
+
+    <footer>
+      © 2026 Cinderfolio Studio · Subscribe in Apple Podcasts, Spotify, Pocket Casts, or Overcast via RSS.
+    </footer>
+  </div>
+  <script>
+    document.getElementById('copyRss').addEventListener('click', async function () {
+      const url = document.getElementById('rssUrl').textContent.trim();
+      try {
+        await navigator.clipboard.writeText(url);
+        this.textContent = 'RSS URL Copied ✓';
+        setTimeout(() => (this.textContent = 'Copy RSS Feed URL'), 2200);
+      } catch (e) {
+        prompt('Copy this Podcast RSS URL:', url);
+      }
+    });
+  </script>
+</body>
+</html>

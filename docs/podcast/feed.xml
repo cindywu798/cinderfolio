@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:podcast="https://podcastindex.org/namespace/1.0">
+  <channel>
+    <title>Sleep Science Fables · Soft Spoken ASMR</title>
+    <link>https://cindywu798.github.io/cinderfolio/podcast/</link>
+    <atom:link href="https://cindywu798.github.io/cinderfolio/podcast/feed.xml" rel="self" type="application/rss+xml" />
+    <language>en-us</language>
+    <copyright>© 2026 Cinderfolio Studio</copyright>
+    <lastBuildDate>Sat, 26 Dec 2026 11:00:00 +0000</lastBuildDate>
+    <description><![CDATA[Drift off to sleep with calm, soft-spoken English bedtime fables woven over gentle midnight rain.
+
+Every episode tells an original, spoiler-free story in a peaceful lantern-lit world — hiding a real graduate-level theorem from physics, mathematics, category theory, or modern AI. Only in the final minutes do we softly reveal the hidden concept and map each metaphor to the real science, followed by an uninterrupted rain soundscape to carry you into deep rest.
+
+Watch the illustrated HD editions on YouTube (@sleepsciencefables) and explore our interactive web playgrounds & indie Apple apps at Cinderfolio: https://cindywu798.github.io/cinderfolio/]]></description>
+    <itunes:subtitle>Spoiler-free bedtime allegories of graduate-level science, math &amp; AI with gentle rain</itunes:subtitle>
+    <itunes:author>Cinderfolio · Sleep Science Fables</itunes:author>
+    <itunes:summary><![CDATA[Drift off to sleep with calm, soft-spoken English bedtime fables woven over gentle midnight rain.
+
+Every episode tells an original, spoiler-free story in a peaceful lantern-lit world — hiding a real graduate-level theorem from physics, mathematics, category theory, or modern AI. Only in the final minutes do we softly reveal the hidden concept and map each metaphor to the real science, followed by an uninterrupted rain soundscape to carry you into deep rest.
+
+Watch the illustrated HD editions on YouTube (@sleepsciencefables) and explore our interactive web playgrounds & indie Apple apps at Cinderfolio: https://cindywu798.github.io/cinderfolio/]]></itunes:summary>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:owner>
+      <itunes:name>Cinderfolio Studio</itunes:name>
+      <itunes:email>cindytian789@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://cindywu798.github.io/cinderfolio/podcast/cover.jpg" />
+    <image>
+      <url>https://cindywu798.github.io/cinderfolio/podcast/cover.jpg</url>
+      <title>Sleep Science Fables · Soft Spoken ASMR</title>
+      <link>https://cindywu798.github.io/cinderfolio/podcast/</link>
+    </image>
+    <itunes:category text="Science" />
+    <itunes:category text="Education" />
+    <itunes:category text="Health &amp; Fitness">
+      <itunes:category text="Mental Health" />
+    </itunes:category>
+    <podcast:locked>no</podcast:locked>
+    <item>
+      <title>Ep. 06 — The Stone Caravans of the Snow Pass</title>
+      <itunes:title>The Stone Caravans of the Snow Pass</itunes:title>
+      <link>https://cindywu798.github.io/cinderfolio/podcast/#fable_optimal_transport</link>
+      <guid isPermaLink="false">cinderfolio-sleep-science-fables-fable_optimal_transport</guid>
+      <pubDate>Sat, 26 Dec 2026 11:00:00 +0000</pubDate>
+      <description><![CDATA[Unwind to soft rain over a snow-dusted mountain pass, where village elders struggle to haul heavy boulders into distant valley hollows — until a quiet travelling merchant solves the entire routing puzzle without drawing a single map, using only simple wooden price stakes.
+Can you guess the Nobel- and Fields-honored theory hidden in his wooden stakes before the reveal?
+
+Chapters:
+0:00 — I · Stones After the Thaw
+0:25 — II · The Tangled Clay Map
+0:50 — III · Heavy Carts in the Snow
+1:13 — IV · The Travelling Merchant
+1:38 — V · Wooden Stakes of Fair Price
+2:03 — VI · By the Evening Fire
+2:32 — VII · Caravans Without Crossings
+2:59 — VIII · Terraced Green Valleys
+3:16 — The Reveal
+3:51 — Core Mechanism
+4:28 — Metaphor Map
+
+Watch the illustrated HD video edition on YouTube: https://www.youtube.com/@sleepsciencefables
+Explore Cinderfolio's interactive web playgrounds & indie Apple apps: https://cindywu798.github.io/cinderfolio/
+
+Created with neural soft-spoken narration and procedural stereo rain.]]></description>
+      <content:encoded><![CDATA[<p>Unwind to soft rain over a snow-dusted mountain pass, where village elders struggle to haul heavy boulders into distant valley hollows — until a quiet travelling merchant solves the entire routing puzzle without drawing a single map, using only simple wooden price stakes.</p><p>Can you guess the Nobel- and Fields-honored theory hidden in his wooden stakes before the reveal?</p><p><strong>Chapters</strong></p><ul><li><code>0:00</code> — I · Stones After the Thaw</li><li><code>0:25</code> — II · The Tangled Clay Map</li><li><code>0:50</code> — III · Heavy Carts in the Snow</li><li><code>1:13</code> — IV · The Travelling Merchant</li><li><code>1:38</code> — V · Wooden Stakes of Fair Price</li><li><code>2:03</code> — VI · By the Evening Fire</li><li><code>2:32</code> — VII · Caravans Without Crossings</li><li><code>2:59</code> — VIII · Terraced Green Valleys</li><li><code>3:16</code> — The Reveal</li><li><code>3:51</code> — Core Mechanism</li><li><code>4:28</code> — Metaphor Map</li></ul><p>Watch the illustrated HD video edition on <a href="https://www.youtube.com/@sleepsciencefables">YouTube (@sleepsciencefables)</a> · Explore interactive labs &amp; indie Apple apps at <a href="https://cindywu798.github.io/cinderfolio/">Cinderfolio</a>.</p>]]></content:encoded>
+      <enclosure url="https://cindywu798.github.io/cinderfolio/podcast/episodes/ep06_fable_optimal_transport.mp3" length="5648237" type="audio/mpeg" />
+      <itunes:duration>00:05:53</itunes:duration>
+      <itunes:episode>6</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://cindywu798.github.io/cinderfolio/podcast/cover.jpg" />
+    </item>
+    <item>
+      <title>Ep. 05 — The Sealed Lantern Behind the Screen</title>
+      <itunes:title>The Sealed Lantern Behind the Screen</itunes:title>
+      <link>https://cindywu798.github.io/cinderfolio/podcast/#fable_yoneda_lemma</link>
+      <guid isPermaLink="false">cinderfolio-sleep-science-fables-fable_yoneda_lemma</guid>
+      <pubDate>Sat, 26 Dec 2026 10:00:00 +0000</pubDate>
+      <description><![CDATA[Drift to gentle rain outside a candlelit silk pavilion, where a luminous treasure remains forever hidden behind a folding screen — yet an old sage proves we can know its exact essence purely from how every bell, mirror, and ripple in the hall responds to it.
+Can you guess the crown jewel of category theory hidden in this bedtime fable before the soft reveal?
+
+Chapters:
+0:00 — I · The Silk Screen
+0:26 — II · The Whispering Scholars
+0:50 — III · The Quiet Brass Bell
+1:15 — IV · Echoes Across the Hall
+1:41 — V · The Ring of All Witnesses
+2:07 — VI · Two Veils Over Still Water
+2:32 — VII · The Mirror of Pure Reflection
+3:01 — VIII · Dawn Over the Luminous Web
+3:20 — The Reveal
+3:51 — Core Mechanism
+4:20 — Metaphor Map
+
+Watch the illustrated HD video edition on YouTube: https://www.youtube.com/@sleepsciencefables
+Explore Cinderfolio's interactive web playgrounds & indie Apple apps: https://cindywu798.github.io/cinderfolio/
+
+Created with neural soft-spoken narration and procedural stereo rain.]]></description>
+      <content:encoded><![CDATA[<p>Drift to gentle rain outside a candlelit silk pavilion, where a luminous treasure remains forever hidden behind a folding screen — yet an old sage proves we can know its exact essence purely from how every bell, mirror, and ripple in the hall responds to it.</p><p>Can you guess the crown jewel of category theory hidden in this bedtime fable before the soft reveal?</p><p><strong>Chapters</strong></p><ul><li><code>0:00</code> — I · The Silk Screen</li><li><code>0:26</code> — II · The Whispering Scholars</li><li><code>0:50</code> — III · The Quiet Brass Bell</li><li><code>1:15</code> — IV · Echoes Across the Hall</li><li><code>1:41</code> — V · The Ring of All Witnesses</li><li><code>2:07</code> — VI · Two Veils Over Still Water</li><li><code>2:32</code> — VII · The Mirror of Pure Reflection</li><li><code>3:01</code> — VIII · Dawn Over the Luminous Web</li><li><code>3:20</code> — The Reveal</li><li><code>3:51</code> — Core Mechanism</li><li><code>4:20</code> — Metaphor Map</li></ul><p>Watch the illustrated HD video edition on <a href="https://www.youtube.com/@sleepsciencefables">YouTube (@sleepsciencefables)</a> · Explore interactive labs &amp; indie Apple apps at <a href="https://cindywu798.github.io/cinderfolio/">Cinderfolio</a>.</p>]]></content:encoded>
+      <enclosure url="https://cindywu798.github.io/cinderfolio/podcast/episodes/ep05_fable_yoneda_lemma.mp3" length="5590979" type="audio/mpeg" />
+      <itunes:duration>00:05:49</itunes:duration>
+      <itunes:episode>5</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://cindywu798.github.io/cinderfolio/podcast/cover.jpg" />
+    </item>
+    <item>
+      <title>Ep. 04 — The Watchmen of the Ring Wall</title>
+      <itunes:title>The Watchmen of the Ring Wall</itunes:title>
+      <link>https://cindywu798.github.io/cinderfolio/podcast/#fable_sheaf_cohomology</link>
+      <guid isPermaLink="false">cinderfolio-sleep-science-fables-fable_sheaf_cohomology</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0000</pubDate>
+      <description><![CDATA[Settle into the gentle rainfall over a lantern-lit circular city wall, where every watchman's map agrees perfectly with his neighbour's — yet when stitched into a full circle, the two ends mysteriously refuse to meet.
+Can you identify the celebrated concept in algebraic topology and modern geometry hidden inside this paradox before the soft reveal? Drift off afterward with calming midnight rain.
+
+Chapters:
+0:00 — I · The Ringed Valley
+0:25 — II · Six Local Scrolls
+0:45 — III · Perfect Agreement on Every Seam
+1:10 — IV · The Council Table
+1:33 — V · Stitching the Circle
+1:55 — VI · The Spiral That Refuses to Close
+2:21 — VII · No One Was Wrong
+2:46 — VIII · The Golden Helix at Dawn
+3:02 — The Reveal
+3:34 — Core Mechanism
+4:09 — Metaphor Map
+
+Watch the illustrated HD video edition on YouTube: https://www.youtube.com/@sleepsciencefables
+Explore Cinderfolio's interactive web playgrounds & indie Apple apps: https://cindywu798.github.io/cinderfolio/
+
+Created with neural soft-spoken narration and procedural stereo rain.]]></description>
+      <content:encoded><![CDATA[<p>Settle into the gentle rainfall over a lantern-lit circular city wall, where every watchman&#x27;s map agrees perfectly with his neighbour&#x27;s — yet when stitched into a full circle, the two ends mysteriously refuse to meet.</p><p>Can you identify the celebrated concept in algebraic topology and modern geometry hidden inside this paradox before the soft reveal? Drift off afterward with calming midnight rain.</p><p><strong>Chapters</strong></p><ul><li><code>0:00</code> — I · The Ringed Valley</li><li><code>0:25</code> — II · Six Local Scrolls</li><li><code>0:45</code> — III · Perfect Agreement on Every Seam</li><li><code>1:10</code> — IV · The Council Table</li><li><code>1:33</code> — V · Stitching the Circle</li><li><code>1:55</code> — VI · The Spiral That Refuses to Close</li><li><code>2:21</code> — VII · No One Was Wrong</li><li><code>2:46</code> — VIII · The Golden Helix at Dawn</li><li><code>3:02</code> — The Reveal</li><li><code>3:34</code> — Core Mechanism</li><li><code>4:09</code> — Metaphor Map</li></ul><p>Watch the illustrated HD video edition on <a href="https://www.youtube.com/@sleepsciencefables">YouTube (@sleepsciencefables)</a> · Explore interactive labs &amp; indie Apple apps at <a href="https://cindywu798.github.io/cinderfolio/">Cinderfolio</a>.</p>]]></content:encoded>
+      <enclosure url="https://cindywu798.github.io/cinderfolio/podcast/episodes/ep04_fable_sheaf_cohomology.mp3" length="5304245" type="audio/mpeg" />
+      <itunes:duration>00:05:31</itunes:duration>
+      <itunes:episode>4</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://cindywu798.github.io/cinderfolio/podcast/cover.jpg" />
+    </item>
+    <item>
+      <title>Ep. 03 — The Ink Painter of the Still Pond</title>
+      <itunes:title>The Ink Painter of the Still Pond</itunes:title>
+      <link>https://cindywu798.github.io/cinderfolio/podcast/#fable_reverse_sde</link>
+      <guid isPermaLink="false">cinderfolio-sleep-science-fables-fable_reverse_sde</guid>
+      <pubDate>Sat, 26 Dec 2026 08:00:00 +0000</pubDate>
+      <description><![CDATA[Listen to gentle rain over a mountain courtyard stone basin as a quiet ink master teaches his apprentice how to coax a vanished painting back out of murky grey water.
+Can you guess the core mathematical engine powering modern generative AI hidden inside his bamboo brush before the reveal? Drift smoothly into sleep with our rain soundscape at the end.
+
+Chapters:
+0:00 — I · The Courtyard Basin
+0:25 — II · The Blooming Drop
+0:47 — III · Only Grey Fog Remains
+1:09 — IV · The Lantern Notes
+1:36 — V · Sensing the Golden Tilt
+2:04 — VI · The Restless Splash
+2:23 — VII · Following Time Backward
+2:52 — VIII · Dawn From Still Water
+3:09 — The Reveal
+3:39 — Core Mechanism
+4:15 — Metaphor Map
+
+Watch the illustrated HD video edition on YouTube: https://www.youtube.com/@sleepsciencefables
+Explore Cinderfolio's interactive web playgrounds & indie Apple apps: https://cindywu798.github.io/cinderfolio/
+
+Created with neural soft-spoken narration and procedural stereo rain.]]></description>
+      <content:encoded><![CDATA[<p>Listen to gentle rain over a mountain courtyard stone basin as a quiet ink master teaches his apprentice how to coax a vanished painting back out of murky grey water.</p><p>Can you guess the core mathematical engine powering modern generative AI hidden inside his bamboo brush before the reveal? Drift smoothly into sleep with our rain soundscape at the end.</p><p><strong>Chapters</strong></p><ul><li><code>0:00</code> — I · The Courtyard Basin</li><li><code>0:25</code> — II · The Blooming Drop</li><li><code>0:47</code> — III · Only Grey Fog Remains</li><li><code>1:09</code> — IV · The Lantern Notes</li><li><code>1:36</code> — V · Sensing the Golden Tilt</li><li><code>2:04</code> — VI · The Restless Splash</li><li><code>2:23</code> — VII · Following Time Backward</li><li><code>2:52</code> — VIII · Dawn From Still Water</li><li><code>3:09</code> — The Reveal</li><li><code>3:39</code> — Core Mechanism</li><li><code>4:15</code> — Metaphor Map</li></ul><p>Watch the illustrated HD video edition on <a href="https://www.youtube.com/@sleepsciencefables">YouTube (@sleepsciencefables)</a> · Explore interactive labs &amp; indie Apple apps at <a href="https://cindywu798.github.io/cinderfolio/">Cinderfolio</a>.</p>]]></content:encoded>
+      <enclosure url="https://cindywu798.github.io/cinderfolio/podcast/episodes/ep03_fable_reverse_sde.mp3" length="5471436" type="audio/mpeg" />
+      <itunes:duration>00:05:42</itunes:duration>
+      <itunes:episode>3</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://cindywu798.github.io/cinderfolio/podcast/cover.jpg" />
+    </item>
+    <item>
+      <title>Ep. 02 — The Three Weavers of the Shrinking Glass</title>
+      <itunes:title>The Three Weavers of the Shrinking Glass</itunes:title>
+      <link>https://cindywu798.github.io/cinderfolio/podcast/#fable_renormalization_group</link>
+      <guid isPermaLink="false">cinderfolio-sleep-science-fables-fable_renormalization_group</guid>
+      <pubDate>Sat, 26 Dec 2026 07:00:00 +0000</pubDate>
+      <description><![CDATA[Unwind to soft rain over a quiet mountain courtyard and follow three weavers whose radically different looms mysteriously produce the exact same tapestry when viewed from afar.
+Can you name the Nobel Prize-winning idea in theoretical physics hidden inside their shrinking glass before the gentle reveal near the end? Stay through the peaceful rain tail to drift right off to sleep.
+
+Chapters:
+0:00 — I · Rain in the Weaver's Courtyard
+0:23 — II · Three Secret Stitches
+0:50 — III · Too Cold, Too Warm
+1:13 — IV · The Poised Threshold
+1:42 — V · The Brass Reducing Glass
+2:04 — VI · Merging the Fine Grain
+2:27 — VII · Three Identical Skies
+2:50 — VIII · Clouds at Sunrise
+3:09 — The Reveal
+3:39 — Core Mechanism
+4:12 — Metaphor Map
+
+Watch the illustrated HD video edition on YouTube: https://www.youtube.com/@sleepsciencefables
+Explore Cinderfolio's interactive web playgrounds & indie Apple apps: https://cindywu798.github.io/cinderfolio/
+
+Created with neural soft-spoken narration and procedural stereo rain.]]></description>
+      <content:encoded><![CDATA[<p>Unwind to soft rain over a quiet mountain courtyard and follow three weavers whose radically different looms mysteriously produce the exact same tapestry when viewed from afar.</p><p>Can you name the Nobel Prize-winning idea in theoretical physics hidden inside their shrinking glass before the gentle reveal near the end? Stay through the peaceful rain tail to drift right off to sleep.</p><p><strong>Chapters</strong></p><ul><li><code>0:00</code> — I · Rain in the Weaver&#x27;s Courtyard</li><li><code>0:23</code> — II · Three Secret Stitches</li><li><code>0:50</code> — III · Too Cold, Too Warm</li><li><code>1:13</code> — IV · The Poised Threshold</li><li><code>1:42</code> — V · The Brass Reducing Glass</li><li><code>2:04</code> — VI · Merging the Fine Grain</li><li><code>2:27</code> — VII · Three Identical Skies</li><li><code>2:50</code> — VIII · Clouds at Sunrise</li><li><code>3:09</code> — The Reveal</li><li><code>3:39</code> — Core Mechanism</li><li><code>4:12</code> — Metaphor Map</li></ul><p>Watch the illustrated HD video edition on <a href="https://www.youtube.com/@sleepsciencefables">YouTube (@sleepsciencefables)</a> · Explore interactive labs &amp; indie Apple apps at <a href="https://cindywu798.github.io/cinderfolio/">Cinderfolio</a>.</p>]]></content:encoded>
+      <enclosure url="https://cindywu798.github.io/cinderfolio/podcast/episodes/ep02_fable_renormalization_group.mp3" length="5442193" type="audio/mpeg" />
+      <itunes:duration>00:05:40</itunes:duration>
+      <itunes:episode>2</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://cindywu798.github.io/cinderfolio/podcast/cover.jpg" />
+    </item>
+    <item>
+      <title>Ep. 01 — The Helmsman in the Midnight Fog</title>
+      <itunes:title>The Helmsman in the Midnight Fog</itunes:title>
+      <link>https://youtu.be/IksCci7X_v4</link>
+      <guid isPermaLink="false">cinderfolio-sleep-science-fables-fable_kalman_filter</guid>
+      <pubDate>Sat, 26 Dec 2026 06:00:00 +0000</pubDate>
+      <description><![CDATA[Settle into the quiet sound of midnight rain on wooden planks and drift through a gentle maritime fable.
+Hidden inside the old helmsman's single chalk circle is one of the most celebrated algorithms in modern engineering — see if you recognize it before the soft reveal near the end, followed by calming rain to help you sleep.
+
+Chapters:
+0:00 — I · Rain on the Harbour
+0:23 — II · A Single Chalk Ring
+0:57 — III · Drifting Currents
+1:22 — IV · The Widening Halo
+1:45 — V · Lantern in the Mist
+2:09 — VI · The Brass Calipers
+2:45 — VII · The Empty Shelf
+3:28 — VIII · Dawn in the Channel
+3:43 — The Reveal
+4:12 — Core Mechanism
+4:47 — Metaphor Map
+
+Watch the illustrated HD video edition on YouTube: https://youtu.be/IksCci7X_v4
+Explore Cinderfolio's interactive web playgrounds & indie Apple apps: https://cindywu798.github.io/cinderfolio/
+
+Created with neural soft-spoken narration and procedural stereo rain.]]></description>
+      <content:encoded><![CDATA[<p>Settle into the quiet sound of midnight rain on wooden planks and drift through a gentle maritime fable.</p><p>Hidden inside the old helmsman&#x27;s single chalk circle is one of the most celebrated algorithms in modern engineering — see if you recognize it before the soft reveal near the end, followed by calming rain to help you sleep.</p><p><strong>Chapters</strong></p><ul><li><code>0:00</code> — I · Rain on the Harbour</li><li><code>0:23</code> — II · A Single Chalk Ring</li><li><code>0:57</code> — III · Drifting Currents</li><li><code>1:22</code> — IV · The Widening Halo</li><li><code>1:45</code> — V · Lantern in the Mist</li><li><code>2:09</code> — VI · The Brass Calipers</li><li><code>2:45</code> — VII · The Empty Shelf</li><li><code>3:28</code> — VIII · Dawn in the Channel</li><li><code>3:43</code> — The Reveal</li><li><code>4:12</code> — Core Mechanism</li><li><code>4:47</code> — Metaphor Map</li></ul><p>Watch the illustrated HD video edition on <a href="https://youtu.be/IksCci7X_v4">YouTube (@sleepsciencefables)</a> · Explore interactive labs &amp; indie Apple apps at <a href="https://cindywu798.github.io/cinderfolio/">Cinderfolio</a>.</p>]]></content:encoded>
+      <enclosure url="https://cindywu798.github.io/cinderfolio/podcast/episodes/ep01_fable_kalman_filter.mp3" length="6028574" type="audio/mpeg" />
+      <itunes:duration>00:06:17</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://cindywu798.github.io/cinderfolio/podcast/cover.jpg" />
+    </item>
+  </channel>
+</rss>
