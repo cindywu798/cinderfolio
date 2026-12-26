@@ -1,0 +1,48 @@
+[
+  {
+    "episode_num": 1,
+    "slug": "ep01_moon_boat",
+    "island_app": "SciIsland · 奇科岛",
+    "title_en": "Why Does the Moon Follow Our Boat?",
+    "title_zh": "月亮为什么总跟着小船走？",
+    "hook": "Snuggle under your blanket and sail into a quiet starry bay with Nova the curious little owl and Lumi the firefly!\nTonight, kids ages 4–9 discover two gentle bedtime mysteries in soothing English and Mandarin Chinese: why the Moon seems to race alongside your boat or car, and how the Moon glows softly without any candle inside. Includes 3 bedtime English science words and a soft celesta lullaby to drift right off to sleep.\n\nCompanion picture book & interactive Moon Phase Lab in SciIsland (奇科岛) at Cinderfolio: https://cindywu798.github.io/cinderfolio/kids-podcast/",
+    "chapters": [
+      {
+        "id": "intro",
+        "chapter": "Welcome to Wonder Islands · 欢迎来到奇趣小岛",
+        "start": 0.0
+      },
+      {
+        "id": "s01",
+        "chapter": "Part 1 · Setting Sail on Science Island",
+        "start": 36.35
+      },
+      {
+        "id": "s02",
+        "chapter": "Part 2 · The Secret of Parallax (视差的魔法)",
+        "start": 91.27
+      },
+      {
+        "id": "s03",
+        "chapter": "Part 3 · The Giant Silver Mirror (月亮反光原理)",
+        "start": 198.99
+      },
+      {
+        "id": "vocab",
+        "chapter": "Part 4 · 3 Bedtime Science Words (睡前双语小词)",
+        "start": 270.77
+      },
+      {
+        "id": "outro",
+        "chapter": "Goodnight, Wonder Islands · 晚安，小小探索家",
+        "start": 319.45
+      }
+    ],
+    "mp3_filename": "ep01_moon_boat.mp3",
+    "ebook_filename": "ep01_moon_boat_bilingual_book.pdf",
+    "size_bytes": 6183651,
+    "duration_sec": 386.43,
+    "pub_timestamp": 1798286400,
+    "pub_date_rfc2822": "Sat, 26 Dec 2026 12:00:00 +0000"
+  }
+]

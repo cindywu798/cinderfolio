@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wonder Islands Bedtime Science · 奇趣小岛双语睡前科学 — Cinderfolio</title>
+  <meta name="description" content="Cozy bilingual (English &amp; Mandarin) bedtime science stories for curious kids ages 4–9" />
+  <link rel="alternate" type="application/rss+xml" title="Wonder Islands Bedtime Science · 奇趣小岛双语睡前科学" href="https://cindywu798.github.io/cinderfolio/kids-podcast/feed.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c172b;
+      --surface: #14243e;
+      --border: rgba(245, 208, 122, 0.28);
+      --gold: #f5d07a;
+      --teal: #64d4c6;
+      --ivory: #fff8eb;
+      --muted: #b3c4dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #1a345c 0%, var(--bg) 65%);
+      color: var(--ivory); line-height: 1.65; min-height: 100vh;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 940px; margin: 0 auto; padding: 28px 20px 72px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 0.92rem; flex-wrap: wrap; gap: 12px; }
+    .hero {
+      display: grid; grid-template-columns: 230px 1fr; gap: 28px; align-items: center;
+      background: rgba(20, 36, 62, 0.9); border: 1px solid var(--border);
+      border-radius: 22px; padding: 26px; margin-bottom: 30px;
+    }
+    .cover { width: 100%; border-radius: 16px; border: 1px solid var(--border); display: block; }
+    .eyebrow { color: var(--teal); font-size: 0.78rem; letter-spacing: 0.13em; font-weight: 700; text-transform: uppercase; }
+    h1 { font-family: 'Newsreader', Georgia, serif; font-size: 2.05rem; margin: 6px 0 4px; line-height: 1.15; }
+    .zh-sub { color: var(--gold); font-size: 1.08rem; font-weight: 600; margin: 0 0 12px; }
+    .lead { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
+      font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border);
+      background: #1d3357; color: var(--ivory); cursor: pointer;
+    }
+    .btn-gold { background: var(--gold); color: #10192b; border-color: var(--gold); }
+    .rss-box {
+      margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: #0a1324;
+      border: 1px solid rgba(255,255,255,0.09); font-family: ui-monospace, monospace;
+      font-size: 0.82rem; color: var(--muted); word-break: break-all;
+    }
+    .episodes { display: grid; gap: 18px; margin-bottom: 34px; }
+    .ep-card {
+      background: rgba(20, 36, 62, 0.9); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px 24px;
+    }
+    .ep-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .ep-badge {
+      color: var(--teal); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em;
+      padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(100,212,198,0.35);
+    }
+    .ep-meta { color: var(--muted); font-size: 0.84rem; }
+    .ep-card h2 { font-family: 'Newsreader', Georgia, serif; font-size: 1.48rem; margin: 4px 0 2px; }
+    .ep-zh { color: var(--gold); font-size: 0.98rem; font-weight: 600; margin: 0 0 10px; }
+    .ep-desc { color: var(--muted); margin: 0 0 14px; font-size: 0.94rem; }
+    audio { width: 100%; margin: 6px 0 12px; }
+    .ep-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.88rem; font-weight: 600; }
+    .islands-box {
+      background: rgba(15, 29, 52, 0.85); border: 1px solid rgba(100,212,198,0.28);
+      border-radius: 18px; padding: 22px 24px;
+    }
+    .islands-box h3 { margin: 0 0 8px; font-size: 1.12rem; color: var(--teal); }
+    .islands-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .island-pill {
+      padding: 7px 14px; border-radius: 999px; background: #193052;
+      border: 1px solid rgba(255,255,255,0.12); font-size: 0.85rem; color: var(--ivory);
+    }
+    footer { margin-top: 44px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    @media (max-width: 680px) { .hero { grid-template-columns: 1fr; } .cover { max-width: 220px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="../">← Cinderfolio Studio</a>
+      <a href="../podcast/">Adult Edition: Sleep Science Fables →</a>
+    </nav>
+
+    <section class="hero">
+      <img class="cover" src="./cover.jpg" alt="Wonder Islands Bedtime Science Cover" />
+      <div>
+        <div class="eyebrow">Screen-Free Bilingual Kids Podcast · Ages 4–9</div>
+        <h1>Wonder Islands Bedtime Science</h1>
+        <p class="zh-sub">奇趣小岛 · 中英双语睡前科学故事 &amp; 绘本</p>
+        <p class="lead">
+          Join little owl Nova (奇奇) from <strong>SciIsland</strong> and Lumi the firefly for gentle 6-minute
+          bedtime science stories in soothing English &amp; Mandarin Chinese — zero screens, 3 bedtime English words,
+          and a soft celesta ocean lullaby.
+        </p>
+        <div class="cta-row">
+          <button class="btn btn-gold" id="copyRss" type="button">Copy Kids RSS Feed URL</button>
+          <a class="btn" href="./feed.xml">Open feed.xml</a>
+          <a class="btn" href="../#catalog">Explore Island Apps ↗</a>
+        </div>
+        <div class="rss-box" id="rssUrl">https://cindywu798.github.io/cinderfolio/kids-podcast/feed.xml</div>
+      </div>
+    </section>
+
+    <section class="episodes" aria-label="Kids Podcast Episodes">
+      
+        <article class="ep-card" id="ep01_moon_boat">
+          <div class="ep-top">
+            <span class="ep-badge">EPISODE 01 · SciIsland · 奇科岛</span>
+            <span class="ep-meta">6:26 · 5.9 MB · EN + 中文</span>
+          </div>
+          <h2>Why Does the Moon Follow Our Boat?</h2>
+          <p class="ep-zh">月亮为什么总跟着小船走？</p>
+          <p class="ep-desc">Snuggle under your blanket and sail into a quiet starry bay with Nova the curious little owl and Lumi the firefly!</p>
+          <audio controls preload="none" src="./episodes/ep01_moon_boat.mp3"></audio>
+          <div class="ep-links">
+            <a href="./episodes/ep01_moon_boat.mp3" download>⬇ Download MP3</a>
+            <a href="./books/ep01_moon_boat_bilingual_book.pdf" target="_blank" rel="noopener">📖 Read Bilingual Picture Book (PDF)</a>
+          </div>
+        </article>
+    </section>
+
+    <section class="islands-box">
+      <h3>Companion Learning Islands iOS Suite · 配套互动学习小岛 App</h3>
+      <p style="margin:0;color:var(--muted);font-size:0.92rem;">
+        Every bedtime story connects to interactive experiments, games, and bilingual practice inside our zero-ad, offline-first Apple apps for Grades 1–6:
+      </p>
+      <div class="islands-grid">
+        <a class="island-pill" href="../#catalog">⚗ SciIsland · 奇科岛</a>
+        <a class="island-pill" href="../#catalog">∑ MathIsland · 数趣岛</a>
+        <a class="island-pill" href="../#catalog">Aa WordIsland · 语趣岛</a>
+        <a class="island-pill" href="../#catalog">墨 YuwenIsland · 文墨岛</a>
+        <a class="island-pill" href="../#catalog">🤖 CodePlanet · 编程星球</a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Cinderfolio Studio · Subscribe free in Apple Podcasts, Spotify, Pocket Casts, or Overcast via RSS.
+    </footer>
+  </div>
+  <script>
+    document.getElementById('copyRss').addEventListener('click', async function () {
+      const url = document.getElementById('rssUrl').textContent.trim();
+      try {
+        await navigator.clipboard.writeText(url);
+        this.textContent = 'Kids RSS Copied ✓';
+        setTimeout(() => (this.textContent = 'Copy Kids RSS Feed URL'), 2200);
+      } catch (e) {
+        prompt('Copy this Kids Podcast RSS URL:', url);
+      }
+    });
+  </script>
+</body>
+</html>
