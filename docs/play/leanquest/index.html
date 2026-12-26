@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeanQuest Proof Sandbox — Interactive Lean 4 Tactic Lab | Cinderfolio</title>
+  <meta
+    name="description"
+    content="Learn Lean 4 theorem proving directly in your browser. Solve 6 interactive proofs with live Goal & Infoview tactic state (rfl, exact, intro, apply, rcases, constructor, left/right) from Lean4Quest."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%231c1917'/%3E%3Cpath d='M9 11.5C9 10.1 10.1 9 11.5 9H18v18h-6.5A2.5 2.5 0 0 1 9 24.5v-13Z' fill='%23f6f2ea' fill-opacity='.18'/%3E%3Cpath d='M18 9h6.5A2.5 2.5 0 0 1 27 11.5v13a2.5 2.5 0 0 1-2.5 2.5H18V9Z' fill='%23f6f2ea' fill-opacity='.92'/%3E%3Ccircle cx='18' cy='18' r='4.2' fill='%23c84b31'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../styles/main.css" />
+  <style>
+    .lq-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lesson-item {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.18s ease;
+    }
+
+    .lesson-item:hover {
+      border-color: var(--border-strong);
+      transform: translateX(2px);
+    }
+
+    .lesson-item.active {
+      background: var(--ink);
+      color: var(--bg-paper);
+      border-color: var(--ink);
+    }
+
+    .lesson-code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      opacity: 0.72;
+      display: block;
+    }
+
+    .lesson-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .lesson-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .lesson-item.solved .lesson-check {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    .lesson-item.active .lesson-check {
+      border-color: rgba(246, 242, 234, 0.4);
+    }
+
+    .progress-bar-wrap {
+      margin-bottom: 14px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--bg-paper-deep);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--sage);
+      border-radius: 999px;
+      transition: width 0.35s var(--ease);
+    }
+
+    .prover-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 18px;
+    }
+
+    .concept-note {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .concept-note strong {
+      color: var(--ink);
+    }
+
+    .code-editor-box {
+      background: var(--surface-code);
+      color: #f4efe6;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(28, 25, 23, 0.2);
+    }
+
+    .code-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: rgba(244, 239, 230, 0.72);
+    }
+
+    .code-body {
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .decl-line {
+      color: #e8decb;
+      word-break: break-word;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+      margin-bottom: 10px;
+    }
+
+    .kw { color: #e8836b; font-weight: 600; }
+    .ty { color: #8ecae6; }
+    .sym { color: #e9c46a; }
+
+    .tactic-lines {
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tactic-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tactic-ln {
+      color: rgba(244, 239, 230, 0.35);
+      width: 20px;
+      text-align: right;
+      user-select: none;
+      font-size: 0.78rem;
+    }
+
+    .tactic-code {
+      color: #b7e4c7;
+      flex: 1;
+    }
+
+    .tactic-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tactic-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .tactic-input:focus {
+      border-color: #e8836b;
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .symbol-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .chip-btn {
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      background: var(--ink);
+      color: var(--bg-paper);
+      border-color: var(--ink);
+    }
+
+    .chip-btn.tactic-chip {
+      background: var(--surface-muted);
+      font-weight: 600;
+    }
+
+    .infoview-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .goal-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .goal-card.active-goal {
+      border-color: var(--slate);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .goal-case {
+      font-size: 0.74rem;
+      color: var(--ochre);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .goal-hyp {
+      color: var(--ink-secondary);
+    }
+
+    .goal-hyp .hname {
+      color: var(--slate);
+      font-weight: 600;
+    }
+
+    .goal-turnstile {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .goal-turnstile .ts {
+      color: var(--ember);
+      margin-right: 6px;
+    }
+
+    .feedback-msg {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .feedback-msg.error {
+      display: block;
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid rgba(155, 44, 44, 0.22);
+    }
+
+    .feedback-msg.hint {
+      display: block;
+      background: var(--ochre-soft);
+      color: #7c510d;
+      border: 1px solid rgba(166, 111, 25, 0.25);
+    }
+
+    .qed-banner {
+      background: var(--sage-soft);
+      border: 1px solid rgba(45, 90, 67, 0.28);
+      border-radius: 12px;
+      padding: 16px;
+      color: var(--sage);
+    }
+
+    .qed-banner h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--sage);
+    }
+
+    .qed-banner p {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .lq-layout {
+        grid-template-columns: 1fr;
+      }
+      .prover-grid {
+        grid-template-columns: 1fr;
+      }
+      .lesson-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Cinderfolio Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5v-13Z" fill="#f6f2ea" fill-opacity="0.25" />
+            <path d="M12 4h6.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12V4Z" fill="#f6f2ea" />
+            <circle cx="12" cy="12" r="3.4" fill="#c84b31" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name">Cinderfolio</span>
+          <span class="brand-sub">LeanQuest Lab</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link" href="../../" data-en="Studio" data-zh="工作室">Studio</a>
+        <a class="nav-link active" href="./" data-en="LeanQuest" data-zh="LeanQuest">LeanQuest</a>
+        <a class="nav-link" href="../../tools/brewcraft/" data-en="BrewCraft" data-zh="BrewCraft">BrewCraft</a>
+        <a class="nav-link" href="../chesscraft/" data-en="ChessCraft" data-zh="ChessCraft">ChessCraft</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="langToggle" class="lang-toggle" type="button">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../../" data-en="Cinderfolio" data-zh="Cinderfolio">Cinderfolio</a>
+          <span>/</span>
+          <span data-en="LeanQuest Proof Sandbox" data-zh="LeanQuest 定理证明沙盒">LeanQuest Proof Sandbox</span>
+        </div>
+        <h1 data-en="Prove Lean 4 Theorems in Your Browser" data-zh="在浏览器里亲手写 Lean 4 定理证明">
+          Prove Lean 4 Theorems in Your Browser
+        </h1>
+        <p
+          data-en="Six interactive proofs adapted directly from Lean4Quest for iOS, iPadOS, and macOS. Type tactics or tap the quick-bar to watch the live Goal / Infoview state reduce to Q.E.D."
+          data-zh="精选自苹果多平台应用 Lean4Quest 的 6 道递进式实战定理。直接输入策略或点击快捷芯片，实时观察右侧 Goal / Infoview 推演到证明完成。"
+        >
+          Six interactive proofs adapted directly from Lean4Quest for iOS, iPadOS, and macOS. Type tactics or tap the quick-bar to watch the live Goal / Infoview state reduce to Q.E.D.
+        </p>
+      </div>
+    </section>
+
+    <section class="workspace-section">
+      <div class="container">
+        <div class="lq-layout">
+          <!-- Sidebar Lesson List -->
+          <aside class="panel" style="padding:18px;">
+            <div class="progress-bar-wrap">
+              <div class="progress-label">
+                <span data-en="PROOFS SOLVED" data-zh="已证定理">PROOFS SOLVED</span>
+                <span id="solvedCount">0 / 6</span>
+              </div>
+              <div class="progress-track">
+                <div id="solvedFill" class="progress-fill" style="width:0%"></div>
+              </div>
+            </div>
+            <div id="lessonList" class="lesson-list"></div>
+          </aside>
+
+          <!-- Main Prover Workspace -->
+          <div class="panel">
+            <div class="panel-header" style="flex-wrap:wrap;">
+              <div>
+                <p id="lessonCodeTag" class="panel-title">LESSON 1.3</p>
+                <h2 id="lessonTitle" style="font-family:var(--font-serif);font-size:1.5rem;font-weight:500;margin:4px 0 0;"></h2>
+              </div>
+              <button id="copyProofBtn" class="btn btn-secondary btn-sm" type="button" data-en="Copy Proof Receipt" data-zh="复制证明记录">
+                Copy Proof Receipt
+              </button>
+            </div>
+
+            <div id="conceptNote" class="concept-note"></div>
+
+            <div class="prover-grid">
+              <!-- Left: Editor -->
+              <div>
+                <div class="code-editor-box">
+                  <div class="code-topbar">
+                    <span id="fileNameLabel">Main.lean</span>
+                    <span>Lean 4 · Tactic Mode</span>
+                  </div>
+                  <div class="code-body">
+                    <div id="declLine" class="decl-line"></div>
+                    <div id="tacticLines" class="tactic-lines"></div>
+                  </div>
+                  <form id="tacticForm" class="tactic-input-row" autocomplete="off">
+                    <input
+                      id="tacticInput"
+                      class="tactic-input"
+                      type="text"
+                      spellcheck="false"
+                      data-placeholder-en="Type a tactic (e.g. intro hp, exact hp) and press Enter"
+                      data-placeholder-zh="输入策略（如 intro hp、exact hp）并回车"
+                      placeholder="Type a tactic (e.g. intro hp, exact hp) and press Enter"
+                    />
+                    <button id="runTacticBtn" class="btn btn-ember btn-sm" type="submit" data-en="Apply" data-zh="执行">
+                      Apply
+                    </button>
+                  </form>
+                </div>
+
+                <div class="symbol-bar" aria-label="Quick Tactic & Symbol Bar">
+                  <button class="chip-btn tactic-chip" type="button" data-insert="rfl">rfl</button>
+                  <button class="chip-btn tactic-chip" type="button" data-insert="exact ">exact</button>
+                  <button class="chip-btn tactic-chip" type="button" data-insert="intro ">intro</button>
+                  <button class="chip-btn tactic-chip" type="button" data-insert="apply ">apply</button>
+                  <button class="chip-btn tactic-chip" type="button" data-insert="rcases ">rcases</button>
+                  <button class="chip-btn tactic-chip" type="button" data-insert="constructor">constructor</button>
+                  <button class="chip-btn tactic-chip" type="button" data-insert="left">left</button>
+                  <button class="chip-btn tactic-chip" type="button" data-insert="right">right</button>
+                  <button class="chip-btn" type="button" data-insert="⟨">⟨</button>
+                  <button class="chip-btn" type="button" data-insert="⟩">⟩</button>
+                  <button class="chip-btn" type="button" data-insert="→">→</button>
+                  <button class="chip-btn" type="button" data-insert="∧">∧</button>
+                  <button class="chip-btn" type="button" data-insert="∨">∨</button>
+                </div>
+
+                <div class="editor-actions">
+                  <button id="undoBtn" class="btn btn-secondary btn-sm" type="button" data-en="Undo Step" data-zh="撤销一步">Undo Step</button>
+                  <button id="resetBtn" class="btn btn-secondary btn-sm" type="button" data-en="Reset" data-zh="重置">Reset</button>
+                  <button id="hintBtn" class="btn btn-secondary btn-sm" type="button" data-en="Hint" data-zh="提示">Hint</button>
+                  <button id="solveBtn" class="btn btn-ghost btn-sm" type="button" data-en="Show Answer" data-zh="查看参考证法">Show Answer</button>
+                </div>
+              </div>
+
+              <!-- Right: Live Goal / Infoview -->
+              <div class="infoview-box">
+                <div class="panel-header" style="margin-bottom:0;">
+                  <h3 class="panel-title" data-en="Lean Infoview · Live Tactic State" data-zh="Lean Infoview · 实时目标状态">
+                    Lean Infoview · Live Tactic State
+                  </h3>
+                  <span id="goalBadge" class="demo-badge badge-slate">1 goal</span>
+                </div>
+                <div id="feedbackMsg" class="feedback-msg" role="alert"></div>
+                <div id="goalsContainer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conversion Banner -->
+        <div class="app-cta-banner">
+          <div>
+            <h2 data-en="Want all 16 lessons, induction, quantifiers &amp; offline Mac/iPad sync?" data-zh="想体验完整 16 节课程、归纳法、量词与离线 Mac/iPad 原生键盘？">
+              Want all 16 lessons, induction, quantifiers &amp; offline Mac/iPad sync?
+            </h2>
+            <p
+              data-en="Lean4Quest brings the complete Lean 4 curriculum (Chapters 1–4), custom math symbol bar, tactic encyclopedia, and offline proof verification to iPhone, iPad, and Mac — zero ads, zero tracking."
+              data-zh="Lean4Quest 原生覆盖完整 4 章 16 节 Lean 4 课程、移动端数学符号栏、策略百科与离线推演引擎，支持 iPhone、iPad 与 Mac。"
+            >
+              Lean4Quest brings the complete Lean 4 curriculum (Chapters 1–4), custom math symbol bar, tactic encyclopedia, and offline proof verification to iPhone, iPad, and Mac — zero ads, zero tracking.
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a
+              class="btn btn-ember"
+              href="https://cindywu798.github.io/leanquest-site/"
+              target="_blank"
+              rel="noopener"
+              data-en="Lean4Quest App Page →"
+              data-zh="查看 Lean4Quest 产品页 →"
+            >
+              Lean4Quest App Page →
+            </a>
+            <a
+              class="btn btn-secondary"
+              style="background:rgba(246,242,234,0.1);color:#f6f2ea;border-color:rgba(246,242,234,0.28);"
+              href="../../"
+              data-en="Back to Cinderfolio"
+              data-zh="返回工作室首页"
+            >
+              Back to Cinderfolio
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../js/i18n.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'cinderfolio_leanquest_solved_v1';
+
+      // Lightweight structural Prop AST parser & Lean 4 tactic evaluator
+      function normWs(s) {
+        return s.replace(/\s+/g, ' ').trim();
+      }
+
+      function stripOuterParens(s) {
+        s = s.trim();
+        while (s.startsWith('(') && s.endsWith(')')) {
+          let depth = 0;
+          let wrapsAll = true;
+          for (let i = 0; i < s.length; i++) {
+            if (s[i] === '(') depth++;
+            else if (s[i] === ')') depth--;
+            if (depth === 0 && i < s.length - 1) {
+              wrapsAll = false;
+              break;
+            }
+          }
+          if (wrapsAll) s = s.slice(1, -1).trim();
+          else break;
+        }
+        return s;
+      }
+
+      function splitTopLevel(expr, op, rightAssoc) {
+        const s = stripOuterParens(expr);
+        let depth = 0;
+        let splitIdx = -1;
+        for (let i = 0; i <= s.length - op.length; i++) {
+          const ch = s[i];
+          if (ch === '(' || ch === '⟨') depth++;
+          else if (ch === ')' || ch === '⟩') depth--;
+          if (depth === 0 && s.slice(i, i + op.length) === op) {
+            splitIdx = i;
+            if (rightAssoc) break;
+          }
+        }
+        if (splitIdx === -1) return null;
+        return [
+          stripOuterParens(s.slice(0, splitIdx)),
+          stripOuterParens(s.slice(splitIdx + op.length)),
+        ];
+      }
+
+      function sameProp(a, b) {
+        return stripOuterParens(normWs(a)) === stripOuterParens(normWs(b));
+      }
+
+      function isDefinitionalEq(goal) {
+        const parts = splitTopLevel(goal, '=', false);
+        if (!parts) return false;
+        const [lhs, rhs] = parts;
+        if (sameProp(lhs, rhs)) return true;
+        // Lean 4 definitional Nat.add_zero: n + 0 = n
+        if (normWs(lhs) === normWs(rhs) + ' + 0') return true;
+        if (normWs(rhs) === normWs(lhs) + ' + 0') return true;
+        return false;
+      }
+
+      function cloneGoals(goals) {
+        return goals.map((g) => ({
+          caseLabel: g.caseLabel || null,
+          hyps: g.hyps.map((h) => ({ ...h })),
+          target: g.target,
+        }));
+      }
+
+      function resolveTermType(term, hyps) {
+        const t = stripOuterParens(normWs(term));
+        // Direct hypothesis lookup
+        const direct = hyps.find((h) => h.name === t);
+        if (direct) return direct.type;
+
+        // Projection h.1 / h.2 / h.left / h.right
+        const projMatch = t.match(/^([A-Za-z_][A-Za-z0-9_']*)\.(1|2|left|right)$/);
+        if (projMatch) {
+          const base = hyps.find((h) => h.name === projMatch[1]);
+          if (base) {
+            const conj = splitTopLevel(base.type, '∧', false);
+            if (conj) {
+              return projMatch[2] === '1' || projMatch[2] === 'left' ? conj[0] : conj[1];
+            }
+          }
+        }
+
+        // Anonymous constructor ⟨a, b⟩
+        if (t.startsWith('⟨') && t.endsWith('⟩')) {
+          const inner = t.slice(1, -1);
+          const pair = splitTopLevel(inner, ',', false);
+          if (pair) {
+            const t1 = resolveTermType(pair[0], hyps);
+            const t2 = resolveTermType(pair[1], hyps);
+            if (t1 && t2) return `${t1} ∧ ${t2}`;
+          }
+        }
+
+        // Application f x (e.g., h2 (h1 hp))
+        const appMatch = t.match(/^([A-Za-z_][A-Za-z0-9_']*)\s+(.+)$/);
+        if (appMatch) {
+          const fnHyp = hyps.find((h) => h.name === appMatch[1]);
+          if (fnHyp) {
+            const arrow = splitTopLevel(fnHyp.type, '→', true);
+            const argType = resolveTermType(appMatch[2], hyps);
+            if (arrow && argType && sameProp(arrow[0], argType)) {
+              return arrow[1];
+            }
+          }
+        }
+        return null;
+      }
+
+      function applyTactic(rawCmd, goals, lang) {
+        const cmd = normWs(rawCmd);
+        if (!cmd) return { ok: false, error: lang === 'zh' ? '请输入一条 Lean 4 策略。' : 'Please enter a Lean 4 tactic.' };
+        if (goals.length === 0) {
+          return { ok: false, error: lang === 'zh' ? '所有目标都已关闭！' : 'All goals are already closed!' };
+        }
+
+        const next = cloneGoals(goals);
+        const g = next[0];
+
+        // 1. rfl
+        if (cmd === 'rfl') {
+          if (isDefinitionalEq(g.target)) {
+            next.shift();
+            return { ok: true, goals: next, normalized: 'rfl' };
+          }
+          return {
+            ok: false,
+            error:
+              lang === 'zh'
+                ? '`rfl` 只能关闭左右定义相等的等式目标（例如 `n + 0 = n`）。'
+                : '`rfl` only closes definitional equalities like `a = a` or `n + 0 = n`.',
+          };
+        }
+
+        // 2. assumption
+        if (cmd === 'assumption') {
+          const hit = g.hyps.find((h) => sameProp(h.type, g.target));
+          if (hit) {
+            next.shift();
+            return { ok: true, goals: next, normalized: 'assumption' };
+          }
+          return {
+            ok: false,
+            error:
+              lang === 'zh'
+                ? '上下文中没有直接匹配当前目标的假设。'
+                : 'No hypothesis in context directly matches the current goal.',
+          };
+        }
+
+        // 3. exact <term>
+        if (cmd.startsWith('exact ')) {
+          const term = cmd.slice(6).trim();
+          const resolved = resolveTermType(term, g.hyps);
+          if (resolved && sameProp(resolved, g.target)) {
+            next.shift();
+            return { ok: true, goals: next, normalized: `exact ${term}` };
+          }
+          return {
+            ok: false,
+            error:
+              lang === 'zh'
+                ? `类型不匹配：\`${term}\` ${resolved ? `的类型是 \`${resolved}\`` : '无法解析'}，而当前目标需要 \`${g.target}\`。`
+                : `Type mismatch: \`${term}\` ${resolved ? `has type \`${resolved}\`` : 'could not be resolved'}, expected \`${g.target}\`.`,
+          };
+        }
+
+        // 4. intro / intros
+        if (cmd === 'intro' || cmd === 'intros' || cmd.startsWith('intro ')) {
+          let names = cmd === 'intro' ? ['h'] : cmd === 'intros' ? null : cmd.slice(6).trim().split(/\s+/);
+          let count = 0;
+          if (names === null) {
+            while (true) {
+              const arrow = splitTopLevel(g.target, '→', true);
+              if (!arrow) break;
+              const autoName = `h${g.hyps.filter((h) => h.type !== 'Prop' && h.type !== 'ℕ').length + 1}`;
+              g.hyps.push({ name: autoName, type: arrow[0] });
+              g.target = arrow[1];
+              count++;
+            }
+          } else {
+            for (const nm of names) {
+              if (!/^[A-Za-z_][A-Za-z0-9_']*$/.test(nm)) {
+                return {
+                  ok: false,
+                  error: lang === 'zh' ? `无效的假设名称 \`${nm}\`。` : `Invalid hypothesis name \`${nm}\`.`,
+                };
+              }
+              const arrow = splitTopLevel(g.target, '→', true);
+              if (!arrow) {
+                return {
+                  ok: false,
+                  error:
+                    lang === 'zh'
+                      ? `目标 \`${g.target}\` 不是蕴含式（→），无法再 \`intro ${nm}\`。`
+                      : `Goal \`${g.target}\` is not an implication (→), cannot \`intro ${nm}\`.`,
+                };
+              }
+              g.hyps.push({ name: nm, type: arrow[0] });
+              g.target = arrow[1];
+              count++;
+            }
+          }
+          if (count === 0) {
+            return {
+              ok: false,
+              error: lang === 'zh' ? '当前目标不含蕴含箭头 `→`，无法使用 `intro`。' : 'Current goal has no implication `→` to introduce.',
+            };
+          }
+          return { ok: true, goals: next, normalized: cmd };
+        }
+
+        // 5. apply <hyp>
+        if (cmd.startsWith('apply ')) {
+          const hName = cmd.slice(6).trim();
+          const hyp = g.hyps.find((h) => h.name === hName);
+          if (!hyp) {
+            return {
+              ok: false,
+              error: lang === 'zh' ? `上下文中找不到假设 \`${hName}\`。` : `Unknown hypothesis \`${hName}\`.`,
+            };
+          }
+          const arrow = splitTopLevel(hyp.type, '→', true);
+          if (arrow && sameProp(arrow[1], g.target)) {
+            g.target = arrow[0];
+            return { ok: true, goals: next, normalized: `apply ${hName}` };
+          }
+          if (sameProp(hyp.type, g.target)) {
+            next.shift();
+            return { ok: true, goals: next, normalized: `apply ${hName}` };
+          }
+          return {
+            ok: false,
+            error:
+              lang === 'zh'
+                ? `无法将 \`${hName} : ${hyp.type}\` 应用到当前目标 \`${g.target}\`。`
+                : `Cannot unify \`${hName} : ${hyp.type}\` with goal \`${g.target}\`.`,
+          };
+        }
+
+        // 6. constructor (splits A ∧ B into two subgoals)
+        if (cmd === 'constructor') {
+          const conj = splitTopLevel(g.target, '∧', false);
+          if (!conj) {
+            return {
+              ok: false,
+              error:
+                lang === 'zh'
+                  ? '`constructor` 需要当前目标是合取 `A ∧ B`。'
+                  : '`constructor` requires a conjunction goal `A ∧ B`.',
+            };
+          }
+          const leftGoal = { caseLabel: 'case left', hyps: g.hyps.map((h) => ({ ...h })), target: conj[0] };
+          const rightGoal = { caseLabel: 'case right', hyps: g.hyps.map((h) => ({ ...h })), target: conj[1] };
+          next.splice(0, 1, leftGoal, rightGoal);
+          return { ok: true, goals: next, normalized: 'constructor' };
+        }
+
+        // 7. left / right (for A ∨ B)
+        if (cmd === 'left' || cmd === 'right') {
+          const disj = splitTopLevel(g.target, '∨', false);
+          if (!disj) {
+            return {
+              ok: false,
+              error:
+                lang === 'zh'
+                  ? `\`${cmd}\` 只能用于析取目标 \`A ∨ B\`。`
+                  : `\`${cmd}\` only applies to a disjunction goal \`A ∨ B\`.`,
+            };
+          }
+          g.target = cmd === 'left' ? disj[0] : disj[1];
+          return { ok: true, goals: next, normalized: cmd };
+        }
+
+        // 8. rcases / cases / obtain for ∧ and ∨
+        const rcasesAnd = cmd.match(/^(?:rcases|cases)\s+([A-Za-z_][A-Za-z0-9_']*)\s+with\s+⟨\s*([A-Za-z_][A-Za-z0-9_']*)\s*,\s*([A-Za-z_][A-Za-z0-9_']*)\s*⟩$/);
+        const obtainAnd = cmd.match(/^obtain\s+⟨\s*([A-Za-z_][A-Za-z0-9_']*)\s*,\s*([A-Za-z_][A-Za-z0-9_']*)\s*⟩\s*:=\s*([A-Za-z_][A-Za-z0-9_']*)$/);
+        if (rcasesAnd || obtainAnd) {
+          const hName = rcasesAnd ? rcasesAnd[1] : obtainAnd[3];
+          const n1 = rcasesAnd ? rcasesAnd[2] : obtainAnd[1];
+          const n2 = rcasesAnd ? rcasesAnd[3] : obtainAnd[2];
+          const idx = g.hyps.findIndex((h) => h.name === hName);
+          if (idx === -1) {
+            return { ok: false, error: lang === 'zh' ? `找不到假设 \`${hName}\`。` : `Unknown hypothesis \`${hName}\`.` };
+          }
+          const conj = splitTopLevel(g.hyps[idx].type, '∧', false);
+          if (!conj) {
+            return {
+              ok: false,
+              error: lang === 'zh' ? `假设 \`${hName}\` 不是合取（∧）。` : `Hypothesis \`${hName}\` is not a conjunction (∧).`,
+            };
+          }
+          g.hyps.splice(idx, 1, { name: n1, type: conj[0] }, { name: n2, type: conj[1] });
+          return { ok: true, goals: next, normalized: cmd };
+        }
+
+        const rcasesOr = cmd.match(/^(?:rcases|cases)\s+([A-Za-z_][A-Za-z0-9_']*)\s+with\s+([A-Za-z_][A-Za-z0-9_']*)\s*\|\s*([A-Za-z_][A-Za-z0-9_']*)$/);
+        const bareCases = cmd.match(/^(?:cases|rcases)\s+([A-Za-z_][A-Za-z0-9_']*)$/);
+        if (rcasesOr || bareCases) {
+          const hName = rcasesOr ? rcasesOr[1] : bareCases[1];
+          const idx = g.hyps.findIndex((h) => h.name === hName);
+          if (idx === -1) {
+            return { ok: false, error: lang === 'zh' ? `找不到假设 \`${hName}\`。` : `Unknown hypothesis \`${hName}\`.` };
+          }
+          const hyp = g.hyps[idx];
+          const conj = splitTopLevel(hyp.type, '∧', false);
+          if (conj && bareCases) {
+            g.hyps.splice(idx, 1, { name: 'left_h', type: conj[0] }, { name: 'right_h', type: conj[1] });
+            return { ok: true, goals: next, normalized: `rcases ${hName} with ⟨left_h, right_h⟩` };
+          }
+          const disj = splitTopLevel(hyp.type, '∨', false);
+          if (disj) {
+            const n1 = rcasesOr ? rcasesOr[2] : 'hp';
+            const n2 = rcasesOr ? rcasesOr[3] : 'hq';
+            const g1 = {
+              caseLabel: `case inl (${n1})`,
+              hyps: g.hyps.map((h) => ({ ...h })),
+              target: g.target,
+            };
+            g1.hyps.splice(idx, 1, { name: n1, type: disj[0] });
+            const g2 = {
+              caseLabel: `case inr (${n2})`,
+              hyps: g.hyps.map((h) => ({ ...h })),
+              target: g.target,
+            };
+            g2.hyps.splice(idx, 1, { name: n2, type: disj[1] });
+            next.splice(0, 1, g1, g2);
+            return { ok: true, goals: next, normalized: rcasesOr ? cmd : `rcases ${hName} with ${n1} | ${n2}` };
+          }
+          return {
+            ok: false,
+            error:
+              lang === 'zh'
+                ? `假设 \`${hName} : ${hyp.type}\` 既不是合取（∧）也不是析取（∨）。`
+                : `Hypothesis \`${hName} : ${hyp.type}\` is neither ∧ nor ∨.`,
+          };
+        }
+
+        // 9. have h := f x
+        const haveMatch = cmd.match(/^have\s+([A-Za-z_][A-Za-z0-9_']*)\s*:=\s*(.+)$/);
+        if (haveMatch) {
+          const derived = resolveTermType(haveMatch[2], g.hyps);
+          if (derived) {
+            g.hyps.push({ name: haveMatch[1], type: derived });
+            return { ok: true, goals: next, normalized: cmd };
+          }
+        }
+
+        return {
+          ok: false,
+          error:
+            lang === 'zh'
+              ? `未能识别策略 \`${cmd}\`。支持：rfl、exact、intro、apply、rcases h with ⟨a, b⟩、rcases h with a | b、constructor、left、right。`
+              : `Unrecognized tactic \`${cmd}\`. Try: rfl, exact, intro, apply, rcases h with ⟨a, b⟩, rcases h with a | b, constructor, left, right.`,
+        };
+      }
+
+      const LESSONS = [
+        {
+          id: 'l1_3',
+          code: 'LESSON 1.3',
+          file: 'FirstTheorem.lean',
+          titleEn: 'Propositions as Types (exact)',
+          titleZh: '命题即类型：第一条定理（exact）',
+          noteEn:
+            '<strong>Curry–Howard:</strong> A proposition <code>P : Prop</code> is a type, and a proof <code>hp : P</code> is a value of that type. Close the goal directly with <code>exact hp</code>.',
+          noteZh:
+            '<strong>Curry–Howard 同构：</strong> 命题 <code>P : Prop</code> 就是类型，证据 <code>hp : P</code> 就是该类型的值。用 <code>exact hp</code> 即可直接完成证明。',
+          declaration: 'theorem id_prop (P : Prop) (hp : P) : P := by',
+          initialGoals: [
+            { hyps: [{ name: 'P', type: 'Prop' }, { name: 'hp', type: 'P' }], target: 'P' },
+          ],
+          hintEn: 'Type `exact hp` — you already have a proof of `P` in context.',
+          hintZh: '上下文里已经有 `hp : P`，直接输入 `exact hp` 即可关闭目标。',
+          solution: ['exact hp'],
+          explainEn: 'In Lean 4, `exact hp` hands the exact term matching the goal type directly to the kernel.',
+          explainZh: '`exact hp` 直接把与目标类型完全一致的证明项交给 Lean 4 内核校验。',
+        },
+        {
+          id: 'l1_4',
+          code: 'LESSON 1.4',
+          file: 'Reflexivity.lean',
+          titleEn: 'Definitional Equality (rfl)',
+          titleZh: '相等的本质与定义相等（rfl）',
+          noteEn:
+            '<strong>Why does <code>n + 0 = n</code> close in one step?</strong> In Lean 4, addition recurses on its second argument, so <code>n + 0</code> unfolds <em>by definition</em> to <code>n</code>. Try <code>rfl</code>.',
+          noteZh:
+            '<strong>为什么 <code>n + 0 = n</code> 一步就能证完？</strong> 在 Lean 4 中，自然数加法按第二个参数定义，因此 <code>n + 0</code> 按定义直接归约为 <code>n</code>。试试 <code>rfl</code>。',
+          declaration: 'theorem add_zero_def (n : ℕ) : n + 0 = n := by',
+          initialGoals: [{ hyps: [{ name: 'n', type: 'ℕ' }], target: 'n + 0 = n' }],
+          hintEn: 'Both sides reduce to `n` definitionally — type `rfl`.',
+          hintZh: '等号两边在定义上完全相同，输入 `rfl` 即可。',
+          solution: ['rfl'],
+          explainEn: '`rfl` proves any goal whose two sides are definitionally equal after unfolding.',
+          explainZh: '`rfl`（reflexivity）可以一步关闭所有在定义展开后完全一致的等式。',
+        },
+        {
+          id: 'l2_1',
+          code: 'LESSON 2.1',
+          file: 'Implication.lean',
+          titleEn: 'Implication Introduction (intro)',
+          titleZh: '蕴含引入：从目标移入假设（intro）',
+          noteEn:
+            'To prove <code>P → Q → P</code> (which means <code>P → (Q → P)</code>), assume both premises with <code>intro hp hq</code> (or two separate <code>intro</code> steps), then finish with <code>exact</code>.',
+          noteZh:
+            '证明 <code>P → Q → P</code>（右结合即 <code>P → (Q → P)</code>）时，先用 <code>intro hp hq</code> 把前提移进上下文，再用 <code>exact</code> 关闭目标。',
+          declaration: 'theorem imp_const (P Q : Prop) : P → Q → P := by',
+          initialGoals: [
+            { hyps: [{ name: 'P', type: 'Prop' }, { name: 'Q', type: 'Prop' }], target: 'P → Q → P' },
+          ],
+          hintEn: 'Step 1: `intro hp hq` · Step 2: `exact hp`.',
+          hintZh: '第 1 步：`intro hp hq` · 第 2 步：`exact hp`。',
+          solution: ['intro hp hq', 'exact hp'],
+          explainEn: 'Notice how `P → Q → P` is the exact same shape as the constant function `fun hp hq => hp`!',
+          explainZh: '你会发现 `P → Q → P` 的证明结构与常函数 `fun hp hq => hp` 完全同构！',
+        },
+        {
+          id: 'l2_2',
+          code: 'LESSON 2.2',
+          file: 'BackwardChain.lean',
+          titleEn: 'Backward Reasoning (apply)',
+          titleZh: '逆向推理链条（apply）',
+          noteEn:
+            'You want <code>R</code>, and you have <code>h2 : Q → R</code>. Using <code>apply h2</code> works backward, transforming your goal from <code>R</code> into <code>Q</code>!',
+          noteZh:
+            '目标是要证 <code>R</code>，手上有 <code>h2 : Q → R</code>。输入 <code>apply h2</code> 可以倒推：把目标从 <code>R</code> 转化为更简单的 <code>Q</code>！',
+          declaration: 'theorem imp_chain (P Q R : Prop) (hp : P) (h1 : P → Q) (h2 : Q → R) : R := by',
+          initialGoals: [
+            {
+              hyps: [
+                { name: 'P', type: 'Prop' },
+                { name: 'Q', type: 'Prop' },
+                { name: 'R', type: 'Prop' },
+                { name: 'hp', type: 'P' },
+                { name: 'h1', type: 'P → Q' },
+                { name: 'h2', type: 'Q → R' },
+              ],
+              target: 'R',
+            },
+          ],
+          hintEn: 'Work backward: `apply h2`, then `apply h1`, then `exact hp` (or directly `exact h2 (h1 hp)`).',
+          hintZh: '逆向倒推：依次执行 `apply h2`、`apply h1`、`exact hp`（也可以一步 `exact h2 (h1 hp)`）。',
+          solution: ['apply h2', 'apply h1', 'exact hp'],
+          explainEn: '`apply` matches the conclusion of an implication with the current goal and leaves its premise as the new goal.',
+          explainZh: '`apply` 匹配蕴含式的结论，并把所需前提变成新的待证目标，是形式化证明最常用的倒推手法。',
+        },
+        {
+          id: 'l2_3',
+          code: 'LESSON 2.3',
+          file: 'Conjunction.lean',
+          titleEn: 'Conjunction Split & Build (∧)',
+          titleZh: '合取（∧）：拆解假设与构造目标',
+          noteEn:
+            'Unpack <code>h : P ∧ Q</code> with <code>rcases h with ⟨hp, hq⟩</code>, then split the target <code>Q ∧ P</code> into two subgoals with <code>constructor</code>! (Pro tip: <code>exact ⟨hq, hp⟩</code> also works.)',
+          noteZh:
+            '先 <code>intro h</code> 引入合取假设，用 <code>rcases h with ⟨hp, hq⟩</code> 拆成两条假设，再用 <code>constructor</code> 把目标 <code>Q ∧ P</code> 裂成左右两个子目标！（也可以直接 <code>exact ⟨hq, hp⟩</code>）',
+          declaration: 'theorem and_comm_demo (P Q : Prop) : P ∧ Q → Q ∧ P := by',
+          initialGoals: [
+            { hyps: [{ name: 'P', type: 'Prop' }, { name: 'Q', type: 'Prop' }], target: 'P ∧ Q → Q ∧ P' },
+          ],
+          hintEn: 'Try: `intro h` → `rcases h with ⟨hp, hq⟩` → `constructor` → `exact hq` → `exact hp`.',
+          hintZh: '依次输入：`intro h` → `rcases h with ⟨hp, hq⟩` → `constructor` → `exact hq` → `exact hp`。',
+          solution: ['intro h', 'rcases h with ⟨hp, hq⟩', 'constructor', 'exact hq', 'exact hp'],
+          explainEn: 'Every logical connective has an elimination rule (`rcases`) to use it and an introduction rule (`constructor`) to prove it.',
+          explainZh: '每个逻辑联结词都成对拥有“拆解规则”（`rcases`）与“构造规则”（`constructor`）。',
+        },
+        {
+          id: 'l2_4',
+          code: 'LESSON 2.4',
+          file: 'Disjunction.lean',
+          titleEn: 'Disjunction Case Analysis (∨)',
+          titleZh: '析取（∨）：分情况讨论与分支选择',
+          noteEn:
+            'To use <code>h : P ∨ Q</code>, split into two worlds via <code>rcases h with hp | hq</code>. To prove <code>Q ∨ P</code>, pick which side you can prove using <code>left</code> or <code>right</code>.',
+          noteZh:
+            '面对假设 <code>h : P ∨ Q</code>，用 <code>rcases h with hp | hq</code> 裂成两个平行分支；证明目标 <code>Q ∨ P</code> 时，用 <code>left</code> 或 <code>right</code> 选择能证明的那一侧。',
+          declaration: 'theorem or_comm_demo (P Q : Prop) : P ∨ Q → Q ∨ P := by',
+          initialGoals: [
+            { hyps: [{ name: 'P', type: 'Prop' }, { name: 'Q', type: 'Prop' }], target: 'P ∨ Q → Q ∨ P' },
+          ],
+          hintEn: 'Try: `intro h` → `rcases h with hp | hq` → `right` → `exact hp` → `left` → `exact hq`.',
+          hintZh: '依次输入：`intro h` → `rcases h with hp | hq` → `right` → `exact hp` → `left` → `exact hq`。',
+          solution: ['intro h', 'rcases h with hp | hq', 'right', 'exact hp', 'left', 'exact hq'],
+          explainEn: 'Case analysis on `∨` forks the Infoview into `inl` and `inr`, ensuring your proof covers every logical possibility.',
+          explainZh: '对 `∨` 分类讨论会把 Infoview 拆成 `inl` 与 `inr` 两个分支，内核保证没有任何情况被遗漏。',
+        },
+      ];
+
+      let currentIdx = 0;
+      let history = []; // [{ cmd, goalsAfter }]
+      let solvedSet = new Set();
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) JSON.parse(raw).forEach((id) => solvedSet.add(id));
+      } catch (_) {}
+
+      function saveSolved() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify([...solvedSet]));
+        } catch (_) {}
+      }
+
+      function highlightDecl(decl) {
+        return decl
+          .replace(/\b(theorem|by)\b/g, '<span class="kw">$1</span>')
+          .replace(/\b(Prop|ℕ)\b/g, '<span class="ty">$1</span>')
+          .replace(/(→|∧|∨|:=)/g, '<span class="sym">$1</span>');
+      }
+
+      function getCurrentGoals() {
+        const lesson = LESSONS[currentIdx];
+        if (history.length === 0) return cloneGoals(lesson.initialGoals);
+        return cloneGoals(history[history.length - 1].goalsAfter);
+      }
+
+      function formatInlineCode(str) {
+        const escaped = String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        return escaped.replace(/`([^`]+)`/g, '<code style="font-family:var(--font-mono);background:rgba(28,25,23,0.08);padding:1px 5px;border-radius:4px;font-size:0.84em;">$1</code>');
+      }
+
+      function setFeedback(type, msg) {
+        const box = document.getElementById('feedbackMsg');
+        box.className = 'feedback-msg' + (type ? ' ' + type : '');
+        box.innerHTML = formatInlineCode(msg || '');
+      }
+
+      function renderSidebar() {
+        const lang = window.Cinderfolio ? window.Cinderfolio.getLang() : 'en';
+        const list = document.getElementById('lessonList');
+        list.innerHTML = LESSONS.map((l, idx) => {
+          const isActive = idx === currentIdx;
+          const isSolved = solvedSet.has(l.id);
+          return `
+            <button type="button" class="lesson-item ${isActive ? 'active' : ''} ${isSolved ? 'solved' : ''}" data-idx="${idx}">
+              <span>
+                <span class="lesson-code">${l.code}</span>
+                <span class="lesson-name">${lang === 'zh' ? l.titleZh : l.titleEn}</span>
+              </span>
+              <span class="lesson-check" aria-hidden="true">${isSolved ? '✓' : idx + 1}</span>
+            </button>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.lesson-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentIdx = Number(btn.dataset.idx);
+            history = [];
+            setFeedback('', '');
+            renderAll();
+          });
+        });
+
+        document.getElementById('solvedCount').textContent = `${solvedSet.size} / ${LESSONS.length}`;
+        document.getElementById('solvedFill').style.width = `${(solvedSet.size / LESSONS.length) * 100}%`;
+      }
+
+      function renderWorkspace() {
+        const lang = window.Cinderfolio ? window.Cinderfolio.getLang() : 'en';
+        const lesson = LESSONS[currentIdx];
+        const goals = getCurrentGoals();
+
+        document.getElementById('lessonCodeTag').textContent = lesson.code;
+        document.getElementById('fileNameLabel').textContent = lesson.file;
+        document.getElementById('lessonTitle').textContent = lang === 'zh' ? lesson.titleZh : lesson.titleEn;
+        document.getElementById('conceptNote').innerHTML = lang === 'zh' ? lesson.noteZh : lesson.noteEn;
+        document.getElementById('declLine').innerHTML = highlightDecl(lesson.declaration);
+
+        const linesEl = document.getElementById('tacticLines');
+        if (history.length === 0) {
+          linesEl.innerHTML = `<div style="color:rgba(244,239,230,0.42);font-style:italic;padding:6px 4px;">  -- ${
+            lang === 'zh' ? '在下方输入第一条策略…' : 'enter your first tactic below…'
+          }</div>`;
+        } else {
+          linesEl.innerHTML = history
+            .map(
+              (step, i) => `
+              <div class="tactic-row">
+                <span class="tactic-ln">${i + 2}</span>
+                <span class="tactic-code">  ${step.cmd}</span>
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        const badge = document.getElementById('goalBadge');
+        const container = document.getElementById('goalsContainer');
+
+        if (goals.length === 0) {
+          badge.textContent = lang === 'zh' ? 'Q.E.D. 已证完' : 'Q.E.D. Solved';
+          badge.className = 'demo-badge badge-sage';
+          const nextIdx = (currentIdx + 1) % LESSONS.length;
+          container.innerHTML = `
+            <div class="qed-banner">
+              <h3>${lang === 'zh' ? '证明完成 · No goals!' : 'Goals accomplished · Q.E.D.'}</h3>
+              <p>${formatInlineCode(lang === 'zh' ? lesson.explainZh : lesson.explainEn)}</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="nextLessonBtn" class="btn btn-primary btn-sm" type="button">
+                  ${lang === 'zh' ? '挑战下一条定理 →' : 'Next Theorem →'}
+                </button>
+              </div>
+            </div>
+          `;
+          document.getElementById('nextLessonBtn').addEventListener('click', () => {
+            currentIdx = nextIdx;
+            history = [];
+            setFeedback('', '');
+            renderAll();
+          });
+        } else {
+          badge.textContent =
+            lang === 'zh' ? `${goals.length} 个待证目标` : `${goals.length} ${goals.length === 1 ? 'goal' : 'goals'}`;
+          badge.className = 'demo-badge badge-slate';
+          container.innerHTML = goals
+            .map((g, gi) => {
+              const hypsHtml = g.hyps
+                .map((h) => `<div class="goal-hyp"><span class="hname">${h.name}</span> : ${h.type}</div>`)
+                .join('');
+              return `
+                <div class="goal-card ${gi === 0 ? 'active-goal' : ''}" style="${gi > 0 ? 'margin-top:10px;opacity:0.78;' : ''}">
+                  ${g.caseLabel ? `<div class="goal-case">${g.caseLabel}</div>` : ''}
+                  ${hypsHtml}
+                  <div class="goal-turnstile"><span class="ts">⊢</span>${g.target}</div>
+                </div>
+              `;
+            })
+            .join('');
+        }
+      }
+
+      function renderAll() {
+        renderSidebar();
+        renderWorkspace();
+      }
+
+      function runUserTactic(cmdText) {
+        const lang = window.Cinderfolio ? window.Cinderfolio.getLang() : 'en';
+        const res = applyTactic(cmdText, getCurrentGoals(), lang);
+        if (!res.ok) {
+          setFeedback('error', res.error);
+          return;
+        }
+        setFeedback('', '');
+        history.push({ cmd: res.normalized, goalsAfter: res.goals });
+        if (res.goals.length === 0) {
+          solvedSet.add(LESSONS[currentIdx].id);
+          saveSolved();
+        }
+        renderAll();
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const input = document.getElementById('tacticInput');
+        document.getElementById('tacticForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = input.value;
+          if (!val.trim()) return;
+          runUserTactic(val);
+          input.value = '';
+          input.focus();
+        });
+
+        document.querySelectorAll('.chip-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const ins = btn.dataset.insert;
+            if (['rfl', 'constructor', 'left', 'right'].includes(ins) && !input.value.trim()) {
+              runUserTactic(ins);
+            } else {
+              input.value += ins;
+              input.focus();
+            }
+          });
+        });
+
+        document.getElementById('undoBtn').addEventListener('click', () => {
+          if (history.length > 0) {
+            history.pop();
+            setFeedback('', '');
+            renderAll();
+          }
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+          history = [];
+          setFeedback('', '');
+          renderAll();
+        });
+
+        document.getElementById('hintBtn').addEventListener('click', () => {
+          const lang = window.Cinderfolio ? window.Cinderfolio.getLang() : 'en';
+          const l = LESSONS[currentIdx];
+          setFeedback('hint', (lang === 'zh' ? '提示：' : 'Hint: ') + (lang === 'zh' ? l.hintZh : l.hintEn));
+        });
+
+        document.getElementById('solveBtn').addEventListener('click', () => {
+          const lang = window.Cinderfolio ? window.Cinderfolio.getLang() : 'en';
+          history = [];
+          for (const step of LESSONS[currentIdx].solution) {
+            const res = applyTactic(step, getCurrentGoals(), lang);
+            if (res.ok) history.push({ cmd: res.normalized, goalsAfter: res.goals });
+          }
+          solvedSet.add(LESSONS[currentIdx].id);
+          saveSolved();
+          setFeedback('', '');
+          renderAll();
+        });
+
+        document.getElementById('copyProofBtn').addEventListener('click', () => {
+          const lang = window.Cinderfolio ? window.Cinderfolio.getLang() : 'en';
+          const l = LESSONS[currentIdx];
+          const body = history.length ? history.map((s) => '  ' + s.cmd).join('\n') : '  sorry';
+          const receipt = `${l.declaration}\n${body}\n-- Proved in Cinderfolio LeanQuest Sandbox (${solvedSet.size}/${LESSONS.length})\n-- https://cindywu798.github.io/cinderfolio/play/leanquest/`;
+          navigator.clipboard?.writeText(receipt).then(() => {
+            window.Cinderfolio.showToast(lang === 'zh' ? '已复制 Lean 4 证明卡片！' : 'Lean 4 proof receipt copied!');
+          });
+        });
+
+        renderAll();
+        if (window.Cinderfolio) {
+          window.Cinderfolio.onLangChange(renderAll);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

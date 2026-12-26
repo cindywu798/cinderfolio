@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinderfolio — Playful Intellect, Crafted by Hand</title>
+  <meta
+    name="description"
+    content="Cinderfolio is an independent Apple app studio and interactive web playground — try Lean 4 theorem proving, specialty coffee extraction physics, daily chess tactics, and photorealistic escape rooms directly in your browser."
+  />
+  <meta property="og:title" content="Cinderfolio — Independent App Studio & Interactive Playgrounds" />
+  <meta
+    property="og:description"
+    content="Try interactive web playgrounds for Lean 4 proofs, pour-over coffee extraction physics, daily chess tactics, and photorealistic escape rooms — zero installs, zero tracking."
+  />
+  <meta property="og:type" content="website" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%231c1917'/%3E%3Cpath d='M9 11.5C9 10.1 10.1 9 11.5 9H18v18h-6.5A2.5 2.5 0 0 1 9 24.5v-13Z' fill='%23f6f2ea' fill-opacity='.18'/%3E%3Cpath d='M18 9h6.5A2.5 2.5 0 0 1 27 11.5v13a2.5 2.5 0 0 1-2.5 2.5H18V9Z' fill='%23f6f2ea' fill-opacity='.92'/%3E%3Ccircle cx='18' cy='18' r='4.2' fill='%23c84b31'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Cinderfolio Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5v-13Z" fill="#f6f2ea" fill-opacity="0.25" />
+            <path d="M12 4h6.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12V4Z" fill="#f6f2ea" />
+            <circle cx="12" cy="12" r="3.4" fill="#c84b31" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name">Cinderfolio</span>
+          <span class="brand-sub" data-en="Indie Studio · Folio I" data-zh="星火作品册 · 独立工作室">Indie Studio · Folio I</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link active" href="#playgrounds" data-en="Playgrounds" data-zh="免费试玩">Playgrounds</a>
+        <a class="nav-link" href="#catalog" data-en="App Catalog" data-zh="作品图鉴">App Catalog</a>
+        <a class="nav-link" href="#principles" data-en="Craft" data-zh="创作理念">Craft</a>
+        <a class="nav-link" href="https://github.com/cindywu798" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="langToggle" class="lang-toggle" type="button">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow" data-en="Independent Apple Studio & Web Lab" data-zh="独立苹果应用工作室 · 免费互动实验室">
+            Independent Apple Studio &amp; Web Lab
+          </p>
+          <h1
+            data-html="true"
+            data-en="Playful intellect, <em>crafted by hand</em>."
+            data-zh="把硬核思考与日常热爱，做成<em>趁手的小世界</em>。"
+          >
+            Playful intellect, <em>crafted by hand</em>.
+          </h1>
+          <p
+            class="hero-lead"
+            data-en="Cinderfolio builds quiet, tactile native SwiftUI apps across formal logic, chess, specialty coffee, photorealistic escape rooms, and elementary learning islands — all offline-first, zero ads, and zero tracking."
+            data-zh="Cinderfolio（星火作品册）专注于打磨原生 SwiftUI 精品应用：涵盖 Lean 4 定理证明、国际象棋、精品手冲咖啡、写实密室逃脱与小学全科海岛。全部纯离线可用、零广告、零追踪。"
+          >
+            Cinderfolio builds quiet, tactile native SwiftUI apps across formal logic, chess, specialty coffee, photorealistic escape rooms, and elementary learning islands — all offline-first, zero ads, and zero tracking.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-ember" href="#playgrounds" data-en="Try Free Web Demos →" data-zh="立即免费网页试玩 →">
+              Try Free Web Demos →
+            </a>
+            <a class="btn btn-secondary" href="#catalog" data-en="Browse All 18 Apps" data-zh="浏览全部 18 款 App">
+              Browse All 18 Apps
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-folio-card" aria-label="Studio Ledger">
+          <div class="folio-meta-row">
+            <span class="folio-meta-label" data-en="Native SwiftUI Catalog" data-zh="原生 SwiftUI 作品数">Native SwiftUI Catalog</span>
+            <span class="folio-meta-val" data-en="18 Apps" data-zh="18 款">18 Apps</span>
+          </div>
+          <div class="folio-meta-row">
+            <span class="folio-meta-label" data-en="Playable in Browser Now" data-zh="浏览器零安装试玩">Playable in Browser Now</span>
+            <span class="folio-meta-val" data-en="5 Live Demos" data-zh="5 个在线体验">5 Live Demos</span>
+          </div>
+          <div class="folio-meta-row">
+            <span class="folio-meta-label" data-en="App Store Release #1" data-zh="首个送审作品 (#1)">App Store Release #1</span>
+            <span class="folio-meta-val" data-en="Meadow Match (In Review)" data-zh="牧场消消乐（审核中）">Meadow Match (In Review)</span>
+          </div>
+          <div class="folio-meta-row">
+            <span class="folio-meta-label" data-en="Privacy & Monetization" data-zh="隐私与商业原则">Privacy &amp; Monetization</span>
+            <span class="folio-meta-val" data-en="0 Ads · 0 Trackers" data-zh="0 广告 · 0 追踪">0 Ads · 0 Trackers</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Playable Web Demos -->
+    <section id="playgrounds" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-en="Zero-Install Interactive Playgrounds" data-zh="零安装网页互动试玩">
+              Zero-Install Interactive Playgrounds
+            </p>
+            <h2 class="section-title" data-en="Try the craft right in your browser" data-zh="不用下载，打开浏览器就能玩">
+              Try the craft right in your browser
+            </h2>
+            <p
+              class="section-desc"
+              data-en="Each web lab runs the real logic, physics, or puzzle engines from our native iOS apps — completely free, client-side, and fast."
+              data-zh="每一个网页实验室都直接移植自我们 iOS 原生 App 的真实推演引擎、物理公式或题库，纯前端运行，即开即玩。"
+            >
+              Each web lab runs the real logic, physics, or puzzle engines from our native iOS apps — completely free, client-side, and fast.
+            </p>
+          </div>
+        </div>
+
+        <div class="playground-grid">
+          <!-- 01 LeanQuest -->
+          <article class="demo-card">
+            <div>
+              <div class="demo-top">
+                <span class="demo-badge badge-slate" data-en="Formal Logic · Lean 4" data-zh="形式化证明 · Lean 4">
+                  Formal Logic · Lean 4
+                </span>
+                <span class="demo-num">01 / LAB</span>
+              </div>
+              <h3 data-en="LeanQuest Proof Sandbox" data-zh="LeanQuest 定理证明沙盒">LeanQuest Proof Sandbox</h3>
+              <p
+                data-en="Prove 6 real theorems from Lean4Quest using live tactics (rfl, exact, intro, apply, rcases, constructor, left/right) with a split Goal &amp; Infoview panel."
+                data-zh="亲手挑战 6 道来自 Lean4Quest 课程的真实定理证明，实时查看 Goal / Infoview 状态变化，配齐数学符号快捷键盘。"
+              >
+                Prove 6 real theorems from Lean4Quest using live tactics (rfl, exact, intro, apply, rcases, constructor, left/right) with a split Goal &amp; Infoview panel.
+              </p>
+            </div>
+            <div class="demo-preview-strip">
+              <span><code>theorem and_comm : P ∧ Q → Q ∧ P := by</code></span>
+              <strong>⊢ Q ∧ P</strong>
+            </div>
+            <div class="demo-footer">
+              <span class="demo-hint" data-en="6 interactive theorems · Shareable QED card" data-zh="6 关实战定理 · 可复制 QED 证明卡">
+                6 interactive theorems · Shareable QED card
+              </span>
+              <a id="openLeanQuest" class="btn btn-primary btn-sm" href="./play/leanquest/" data-en="Launch Sandbox →" data-zh="进入证明沙盒 →">
+                Launch Sandbox →
+              </a>
+            </div>
+          </article>
+
+          <!-- 02 BrewCraft -->
+          <article class="demo-card">
+            <div>
+              <div class="demo-top">
+                <span class="demo-badge badge-ochre" data-en="Coffee Science · Utility" data-zh="精品咖啡 · 冲煮工具">
+                  Coffee Science · Utility
+                </span>
+                <span class="demo-num">02 / TOOL</span>
+              </div>
+              <h3 data-en="BrewCraft Extraction Lab &amp; Timer" data-zh="BrewCraft 手冲萃取实验室与计时器">
+                BrewCraft Extraction Lab &amp; Timer
+              </h3>
+              <p
+                data-en="Dial in V60, Chemex, AeroPress, French Press, Espresso &amp; Cold Brew with our real EY% / TDS% physics engine, SCA Control Chart, sensory radar, and live audio pour timer."
+                data-zh="完整移植 BrewCraft 的萃取率（EY%）与浓度（TDS%）物理引擎，可视化 SCA 黄金杯控制图、五维风味雷达与分段注水语音计时器。"
+              >
+                Dial in V60, Chemex, AeroPress, French Press, Espresso &amp; Cold Brew with our real EY% / TDS% physics engine, SCA Control Chart, sensory radar, and live audio pour timer.
+              </p>
+            </div>
+            <div class="demo-preview-strip">
+              <span>V60 · 15g → 240g (1:16) · 94°C</span>
+              <strong>EY 20.1% · 95 pts</strong>
+            </div>
+            <div class="demo-footer">
+              <span class="demo-hint" data-en="6 brew methods · Guided pour chimes" data-zh="6 种冲煮法 · 分段注水提示音">
+                6 brew methods · Guided pour chimes
+              </span>
+              <a id="openBrewCraft" class="btn btn-primary btn-sm" href="./tools/brewcraft/" data-en="Open Brew Lab →" data-zh="打开萃取实验室 →">
+                Open Brew Lab →
+              </a>
+            </div>
+          </article>
+
+          <!-- 03 ChessCraft -->
+          <article class="demo-card">
+            <div>
+              <div class="demo-top">
+                <span class="demo-badge badge-sage" data-en="Daily Puzzle · Tactics" data-zh="每日一题 · 战术残局">
+                  Daily Puzzle · Tactics
+                </span>
+                <span class="demo-num">03 / DAILY</span>
+              </div>
+              <h3 data-en="ChessCraft Daily Tactical Desk" data-zh="ChessCraft 每日残局战术桌">
+                ChessCraft Daily Tactical Desk
+              </h3>
+              <p
+                data-en="Play today's synchronized tactical challenge plus 12 iconic motifs (Morphy's Opera Mate, Philidor's Smothered Mate, Anastasia's Sacrifice) on our warm wooden board."
+                data-zh="在暖木质棋盘上挑战今日全球同步战术题与 12 道传世名局（歌剧院杀棋、闷杀、安娜斯塔西亚弃后），通关自动生成战绩卡片。"
+              >
+                Play today's synchronized tactical challenge plus 12 iconic motifs (Morphy's Opera Mate, Philidor's Smothered Mate, Anastasia's Sacrifice) on our warm wooden board.
+              </p>
+            </div>
+            <div class="demo-preview-strip">
+              <span>1. Qb8+! Nxb8 2. Rd8#</span>
+              <strong>Opera Mate</strong>
+            </div>
+            <div class="demo-footer">
+              <span class="demo-hint" data-en="12 curated tactics · Copyable daily score" data-zh="12 道经典战术 · 一键分享战绩">
+                12 curated tactics · Copyable daily score
+              </span>
+              <a id="openChessCraft" class="btn btn-primary btn-sm" href="./play/chesscraft/" data-en="Solve Today's Puzzle →" data-zh="挑战今日残局 →">
+                Solve Today's Puzzle →
+              </a>
+            </div>
+          </article>
+
+          <!-- 04 RealEscape + ChronoVault -->
+          <article class="demo-card">
+            <div>
+              <div class="demo-top">
+                <span class="demo-badge badge-ember" data-en="Escape Rooms · Live" data-zh="密室逃脱 · 在线实景">
+                  Escape Rooms · Live
+                </span>
+                <span class="demo-num">04 / ESCAPE</span>
+              </div>
+              <h3 data-en="RealEscape &amp; ChronoVault Web Rooms" data-zh="RealEscape 写实密室 &amp; 钟表师书房">
+                RealEscape &amp; ChronoVault Web Rooms
+              </h3>
+              <p
+                data-en="Step directly into 4 escalating photorealistic click-to-zoom escape rooms (88 HD stills, manual toolbox combining, 2-step physical locks) or explore The Horologist's Study."
+                data-zh="直接体验 4 间层层升级的电影级实景密室（88 张高清实景细节、手动工具栏与两段式物理开锁），或探访维多利亚钟表师书房。"
+              >
+                Step directly into 4 escalating photorealistic click-to-zoom escape rooms (88 HD stills, manual toolbox combining, 2-step physical locks) or explore The Horologist's Study.
+              </p>
+            </div>
+            <div class="demo-preview-strip">
+              <span>4 Photorealistic Rooms + Clockwork Study</span>
+              <strong>88 HD Stills</strong>
+            </div>
+            <div class="demo-footer">
+              <a
+                class="text-link"
+                href="https://cindywu798.github.io/ChronoVault/play.html"
+                target="_blank"
+                rel="noopener"
+                data-en="Also: ChronoVault Study →"
+                data-zh="另含：钟表师书房试玩 →"
+              >
+                Also: ChronoVault Study →
+              </a>
+              <a
+                id="openRealEscape"
+                class="btn btn-ember btn-sm"
+                href="https://cindywu798.github.io/ChronoVault/realistic-demo/"
+                target="_blank"
+                rel="noopener"
+                data-en="Enter RealEscape →"
+                data-zh="进入写实密室 →"
+              >
+                Enter RealEscape →
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full 18-App Catalog -->
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-en="The Studio Index" data-zh="完整作品名录">The Studio Index</p>
+            <h2 class="section-title" data-en="18 Native Apple Apps" data-zh="18 款原生 Apple 应用矩阵">
+              18 Native Apple Apps
+            </h2>
+            <p
+              class="section-desc"
+              data-en="Releasing steadily onto the App Store one carefully reviewed title at a time — starting with Meadow Match and Lean4Quest."
+              data-zh="按稳健节奏陆续登陆 App Store，首个作品《牧场消消乐》正在苹果审核中，第二顺位为《Lean4Quest》。"
+            >
+              Releasing steadily onto the App Store one carefully reviewed title at a time — starting with Meadow Match and Lean4Quest.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter apps by category">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true" data-en="All (18)" data-zh="全部 (18)">All (18)</button>
+          <button class="filter-btn" type="button" data-filter="craft" aria-pressed="false" data-en="Logic &amp; Craft (4)" data-zh="硬核学习与棋艺 (4)">Logic &amp; Craft (4)</button>
+          <button class="filter-btn" type="button" data-filter="puzzles" aria-pressed="false" data-en="Puzzles &amp; Escape (5)" data-zh="密室与解谜 (5)">Puzzles &amp; Escape (5)</button>
+          <button class="filter-btn" type="button" data-filter="mindful" aria-pressed="false" data-en="Mindful Tools (5)" data-zh="生活与专注工具 (5)">Mindful Tools (5)</button>
+          <button class="filter-btn" type="button" data-filter="islands" aria-pressed="false" data-en="Learning Islands (4)" data-zh="小学全科海岛 (4)">Learning Islands (4)</button>
+        </div>
+
+        <div id="catalogGrid" class="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- Craft Principles -->
+    <section id="principles" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-en="Studio Manifesto" data-zh="工作室原则">Studio Manifesto</p>
+            <h2 class="section-title" data-en="Built like tools you want to keep" data-zh="像打磨实体器物一样打磨软件">
+              Built like tools you want to keep
+            </h2>
+          </div>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle-item">
+            <div class="principle-num">01 / PRIVATE BY DEFAULT</div>
+            <h3 data-en="Offline-first, zero tracking" data-zh="纯离线优先，零隐私追踪">Offline-first, zero tracking</h3>
+            <p
+              data-en="No ad SDKs, no mandatory account walls, and no behavioral analytics. Your proofs, brews, voice tapes, and budgets stay strictly on your own device."
+              data-zh="不塞广告 SDK、不设强制登录墙、不收集行为画像。你的证明、配方、录音磁带与账本永远只属于你自己的设备。"
+            >
+              No ad SDKs, no mandatory account walls, and no behavioral analytics. Your proofs, brews, voice tapes, and budgets stay strictly on your own device.
+            </p>
+          </div>
+          <div class="principle-item">
+            <div class="principle-num">02 / DEEP MECHANICS</div>
+            <h3 data-en="Real engines under gentle UI" data-zh="温柔外观下的硬核引擎">Real engines under gentle UI</h3>
+            <p
+              data-en="Whether it is a constructive tile solver, SCA coffee extraction equations, rigid-body SpriteKit hinges, or Lean 4 goal reduction, we sweat the underlying truth."
+              data-zh="无论是 100% 可解构造求解器、SCA 咖啡萃取方程、SpriteKit 刚体铰链，还是 Lean 4 目标归约，每一次交互背后都有扎实逻辑。"
+            >
+              Whether it is a constructive tile solver, SCA coffee extraction equations, rigid-body SpriteKit hinges, or Lean 4 goal reduction, we sweat the underlying truth.
+            </p>
+          </div>
+          <div class="principle-item">
+            <div class="principle-num">03 / RESPECTFUL DESIGN</div>
+            <h3 data-en="Calm focus, zero dark patterns" data-zh="克制从容，拒绝焦虑套路">Calm focus, zero dark patterns</h3>
+            <p
+              data-en="No energy timers, no fake countdown urgency, and polite audio that yields to your music. Software should leave your mind clearer than it found it."
+              data-zh="没有体力倒计时、没有制造焦虑的弹窗、音频礼貌避让你的音乐。好的软件用完应该让头脑更清澈，而不是更疲惫。"
+            >
+              No energy timers, no fake countdown urgency, and polite audio that yields to your music. Software should leave your mind clearer than it found it.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--ink);font-family:var(--font-serif);font-size:1.08rem;">Cinderfolio</strong>
+        <p style="margin:6px 0 0;max-width:44ch;" data-en="An independent Apple app studio & interactive playground built with care." data-zh="独立苹果应用工作室与免费互动实验室，用心打磨每一件作品。">
+          An independent Apple app studio &amp; interactive playground built with care.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="./play/leanquest/" data-en="LeanQuest Lab" data-zh="LeanQuest 沙盒">LeanQuest Lab</a>
+        <a href="./tools/brewcraft/" data-en="BrewCraft Lab" data-zh="BrewCraft 实验室">BrewCraft Lab</a>
+        <a href="./play/chesscraft/" data-en="ChessCraft Daily" data-zh="ChessCraft 每日残局">ChessCraft Daily</a>
+        <a href="https://github.com/cindywu798/cinderfolio/issues/new" target="_blank" rel="noopener" data-en="Feedback &amp; Support" data-zh="反馈与联系">Feedback &amp; Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/i18n.js"></script>
+  <script src="./js/catalog.js"></script>
+</body>
+</html>

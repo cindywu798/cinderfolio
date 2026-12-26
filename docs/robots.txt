@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cindywu798.github.io/cinderfolio/sitemap.xml

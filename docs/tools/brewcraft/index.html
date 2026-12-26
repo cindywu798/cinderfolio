@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrewCraft Extraction Lab &amp; Pour-Over Timer — Free Coffee Ratio Calculator | Cinderfolio</title>
+  <meta
+    name="description"
+    content="Free specialty coffee ratio calculator, SCA Brewing Control Chart (EY% & TDS%) physics simulator, 5-axis sensory flavor radar, and live guided pour-over brew timer for V60, Chemex, AeroPress, French Press, Espresso & Cold Brew."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%231c1917'/%3E%3Cpath d='M9 11.5C9 10.1 10.1 9 11.5 9H18v18h-6.5A2.5 2.5 0 0 1 9 24.5v-13Z' fill='%23f6f2ea' fill-opacity='.18'/%3E%3Cpath d='M18 9h6.5A2.5 2.5 0 0 1 27 11.5v13a2.5 2.5 0 0 1-2.5 2.5H18V9Z' fill='%23f6f2ea' fill-opacity='.92'/%3E%3Ccircle cx='18' cy='18' r='4.2' fill='%23c84b31'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../styles/main.css" />
+  <style>
+    .method-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .method-btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .method-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .method-btn.active {
+      background: var(--ink);
+      color: var(--bg-paper);
+      border-color: var(--ink);
+    }
+
+    .brew-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .recipe-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .metric-tile {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .metric-tile .m-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .metric-tile .m-val {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .control-group {
+      margin-bottom: 16px;
+    }
+
+    .control-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .control-label {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--ember);
+      font-weight: 600;
+    }
+
+    input[type='range'] {
+      width: 100%;
+      accent-color: var(--ember);
+      cursor: pointer;
+    }
+
+    .roast-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .roast-btn {
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .roast-btn.active {
+      background: #6f422b;
+      border-color: #6f422b;
+      color: #fff;
+    }
+
+    .score-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .cup-score-num {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .zone-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .zone-ideal { background: var(--sage-soft); color: var(--sage); }
+    .zone-warn  { background: var(--ochre-soft); color: #8c5a12; }
+    .zone-off   { background: var(--rose-soft); color: var(--rose); }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .chart-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .chart-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+    }
+
+    .diagnosis-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+    }
+
+    .diagnosis-box h4 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .diagnosis-box p {
+      margin: 0 0 6px;
+      color: var(--ink-secondary);
+      font-size: 0.87rem;
+    }
+
+    .diagnosis-fix {
+      color: var(--sage);
+      font-weight: 600;
+      font-size: 0.86rem;
+      margin: 0;
+    }
+
+    /* Guided Brew Timer */
+    .timer-panel {
+      margin-top: 22px;
+    }
+
+    .timer-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .timer-clock {
+      font-family: var(--font-mono);
+      font-size: 2.3rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .timer-phase-now {
+      font-size: 0.92rem;
+      color: var(--ember);
+      font-weight: 600;
+    }
+
+    .steps-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .pour-step {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      transition: all 0.2s ease;
+    }
+
+    .pour-step.active {
+      background: var(--ink);
+      color: var(--bg-paper);
+      border-color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pour-step.done {
+      border-color: rgba(45, 90, 67, 0.35);
+      background: var(--sage-soft);
+    }
+
+    .pour-step-time {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      opacity: 0.75;
+    }
+
+    .pour-step-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin: 3px 0;
+    }
+
+    .pour-step-grams {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      opacity: 0.88;
+    }
+
+    @media (max-width: 960px) {
+      .brew-grid,
+      .charts-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Cinderfolio Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5v-13Z" fill="#f6f2ea" fill-opacity="0.25" />
+            <path d="M12 4h6.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12V4Z" fill="#f6f2ea" />
+            <circle cx="12" cy="12" r="3.4" fill="#c84b31" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name">Cinderfolio</span>
+          <span class="brand-sub">BrewCraft Lab</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link" href="../../" data-en="Studio" data-zh="工作室">Studio</a>
+        <a class="nav-link" href="../../play/leanquest/" data-en="LeanQuest" data-zh="LeanQuest">LeanQuest</a>
+        <a class="nav-link active" href="./" data-en="BrewCraft" data-zh="BrewCraft">BrewCraft</a>
+        <a class="nav-link" href="../../play/chesscraft/" data-en="ChessCraft" data-zh="ChessCraft">ChessCraft</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="langToggle" class="lang-toggle" type="button">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../../">Cinderfolio</a>
+          <span>/</span>
+          <span data-en="BrewCraft Extraction Lab &amp; Timer" data-zh="BrewCraft 手冲萃取实验室与计时器">
+            BrewCraft Extraction Lab &amp; Timer
+          </span>
+        </div>
+        <h1 data-en="Specialty Coffee Extraction Lab &amp; Pour-Over Timer" data-zh="精品手冲咖啡萃取实验室与分段计时器">
+          Specialty Coffee Extraction Lab &amp; Pour-Over Timer
+        </h1>
+        <p
+          data-en="Powered by the exact deterministic Extraction Yield (EY%) &amp; TDS% physics engine from BrewCraft for iOS. Dial in your dose, ratio, grind, temperature, and roast — then follow the live audio pour guide."
+          data-zh="完整移植自 BrewCraft iOS 的确定性萃取率（EY%）与浓度（TDS%）物理引擎。实时调节粉量、水粉比、研磨度、水温与烘焙度，预览 SCA 黄金杯控制图与风味雷达，并配合分段注水语音计时器直接开冲。"
+        >
+          Powered by the exact deterministic Extraction Yield (EY%) &amp; TDS% physics engine from BrewCraft for iOS. Dial in your dose, ratio, grind, temperature, and roast — then follow the live audio pour guide.
+        </p>
+      </div>
+    </section>
+
+    <section class="workspace-section">
+      <div class="container">
+        <div id="methodTabs" class="method-tabs" role="tablist" aria-label="Brew Method"></div>
+
+        <div class="brew-grid">
+          <!-- Left Controls -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title" data-en="Brew Parameters" data-zh="冲煮参数调节">Brew Parameters</h2>
+              <button id="resetPresetBtn" class="btn btn-ghost btn-sm" type="button" data-en="Reset Ideal" data-zh="恢复黄金参数">
+                Reset Ideal
+              </button>
+            </div>
+
+            <div class="recipe-summary-strip">
+              <div class="metric-tile">
+                <div class="m-label" data-en="DOSE" data-zh="咖啡粉量">DOSE</div>
+                <div id="doseDisplay" class="m-val">15g</div>
+              </div>
+              <div class="metric-tile">
+                <div class="m-label" data-en="RATIO" data-zh="水粉比">RATIO</div>
+                <div id="ratioTileDisplay" class="m-val">1:16</div>
+              </div>
+              <div class="metric-tile">
+                <div class="m-label" id="yieldTileLabel" data-en="WATER" data-zh="注水总量">WATER</div>
+                <div id="waterDisplay" class="m-val">240g</div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row">
+                <label class="control-label" for="doseSlider" data-en="Coffee Dose" data-zh="粉量（克）">Coffee Dose</label>
+                <span id="doseVal" class="control-val">15 g</span>
+              </div>
+              <input id="doseSlider" type="range" min="10" max="60" step="1" value="15" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-row">
+                <label class="control-label" for="ratioSlider" data-en="Brew Ratio (1 : X)" data-zh="水粉比（1 : X）">Brew Ratio (1 : X)</label>
+                <span id="ratioVal" class="control-val">1 : 16.0</span>
+              </div>
+              <input id="ratioSlider" type="range" min="10" max="20" step="0.5" value="16" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-row">
+                <span class="control-label" data-en="Roast Level" data-zh="烘焙度">Roast Level</span>
+                <span id="roastNote" class="control-val" style="color:var(--ink-muted);font-weight:500;">Light</span>
+              </div>
+              <div class="roast-pills">
+                <button class="roast-btn active" type="button" data-roast="light" data-en="Light" data-zh="浅烘">Light</button>
+                <button class="roast-btn" type="button" data-roast="medium" data-en="Medium" data-zh="中烘">Medium</button>
+                <button class="roast-btn" type="button" data-roast="dark" data-en="Dark" data-zh="深烘">Dark</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row">
+                <label class="control-label" for="grindSlider" data-en="Grind Setting (Fine → Coarse)" data-zh="研磨度（细 → 粗）">Grind Setting (Fine → Coarse)</label>
+                <span id="grindVal" class="control-val">5.2 · 650 μm</span>
+              </div>
+              <input id="grindSlider" type="range" min="1.0" max="10.0" step="0.1" value="5.2" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-row">
+                <label class="control-label" for="tempSlider" data-en="Water Temperature" data-zh="水温">Water Temperature</label>
+                <span id="tempVal" class="control-val">94°C / 201°F</span>
+              </div>
+              <input id="tempSlider" type="range" min="80" max="100" step="1" value="94" />
+            </div>
+
+            <div class="control-group" style="margin-bottom:4px;">
+              <div class="control-row">
+                <label class="control-label" for="timeSlider" data-en="Total Contact Time" data-zh="总萃取时间">Total Contact Time</label>
+                <span id="timeVal" class="control-val">3:00</span>
+              </div>
+              <input id="timeSlider" type="range" min="90" max="300" step="5" value="180" />
+            </div>
+          </div>
+
+          <!-- Right Physics & Charts -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title" data-en="Extraction Simulation" data-zh="萃取物理预测">Extraction Simulation</h2>
+              <button id="copyRecipeBtn" class="btn btn-secondary btn-sm" type="button" data-en="Copy Recipe" data-zh="复制配方卡">
+                Copy Recipe
+              </button>
+            </div>
+
+            <div class="score-banner">
+              <div>
+                <span id="zonePill" class="zone-pill zone-ideal">SCA Sweet Spot</span>
+                <div style="font-family:var(--font-mono);font-size:0.86rem;color:var(--ink-secondary);">
+                  EY <strong id="eyVal" style="color:var(--ink);">20.0%</strong> &nbsp;·&nbsp; TDS <strong id="tdsVal" style="color:var(--ink);">1.43%</strong>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div id="cupScore" class="cup-score-num">95</div>
+                <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-muted);" data-en="CUP SCORE / 100" data-zh="综合杯测分">CUP SCORE / 100</div>
+              </div>
+            </div>
+
+            <div class="charts-row">
+              <div class="chart-box">
+                <p class="chart-title" data-en="SCA Brewing Control Chart" data-zh="SCA 黄金杯控制图">SCA Brewing Control Chart</p>
+                <svg id="controlChartSvg" viewBox="0 0 280 190" width="100%" aria-label="Brewing Control Chart"></svg>
+              </div>
+              <div class="chart-box">
+                <p class="chart-title" data-en="5-Axis Sensory Profile" data-zh="五维风味雷达">5-Axis Sensory Profile</p>
+                <svg id="radarSvg" viewBox="0 0 220 190" width="100%" aria-label="Sensory Radar Chart"></svg>
+              </div>
+            </div>
+
+            <div class="diagnosis-box">
+              <h4 id="diagHeadline">Balanced, Sweet &amp; Aromatic</h4>
+              <p id="diagText"></p>
+              <p id="diagFix" class="diagnosis-fix"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Guided Brew Timer -->
+        <div class="panel timer-panel">
+          <div class="timer-header-row">
+            <div>
+              <p class="panel-title" style="margin-bottom:4px;" data-en="Live Guided Pour Timer · Soft Audio Chimes" data-zh="实时分段注水计时器 · 轻柔提示音">
+                Live Guided Pour Timer · Soft Audio Chimes
+              </p>
+              <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;">
+                <span id="timerClock" class="timer-clock">00:00</span>
+                <span id="timerPhaseNow" class="timer-phase-now">Ready to brew</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="timerToggleBtn" class="btn btn-ember btn-sm" type="button" data-en="Start Brew Timer" data-zh="开始冲煮计时">
+                Start Brew Timer
+              </button>
+              <button id="timerResetBtn" class="btn btn-secondary btn-sm" type="button" data-en="Reset Timer" data-zh="重置计时">
+                Reset Timer
+              </button>
+              <button id="soundToggleBtn" class="btn btn-secondary btn-sm" type="button" data-en="Chime: On" data-zh="提示音：开">
+                Chime: On
+              </button>
+            </div>
+          </div>
+
+          <div id="pourSteps" class="steps-timeline"></div>
+        </div>
+
+        <div class="app-cta-banner">
+          <div>
+            <h2 data-en="Master specialty coffee from bean origin to latte art on iPhone" data-zh="在 iPhone 上系统进阶精品咖啡：产区、烘焙与每日手冲日志">
+              Master specialty coffee from bean origin to latte art on iPhone
+            </h2>
+            <p
+              data-en="BrewCraft for iOS adds guided tasting courses, origin flavor maps, brew journal history, and an offline barista reference desk — zero ads and zero subscriptions required to start."
+              data-zh="BrewCraft iOS 原生版内置产区风味图谱、互动咖啡学院课程、每日手冲记录与完整研磨/比率速查表，纯离线、零广告。"
+            >
+              BrewCraft for iOS adds guided tasting courses, origin flavor maps, brew journal history, and an offline barista reference desk — zero ads and zero subscriptions required to start.
+            </p>
+          </div>
+          <a class="btn btn-ember" href="../../#catalog" data-en="Explore Cinderfolio Apps →" data-zh="探索全部 Cinderfolio 应用 →">
+            Explore Cinderfolio Apps →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../js/i18n.js"></script>
+  <script>
+    (function () {
+      // Exact method specifications mirrored from BrewCraft/Models/BrewModels.swift
+      const METHODS = {
+        v60: {
+          id: 'v60',
+          nameEn: 'V60 Pour-Over',
+          nameZh: 'V60 手冲',
+          defaultDose: 15,
+          defaultRoast: 'light',
+          defaultGrind: 5.2,
+          defaultTemp: 94,
+          defaultRatio: 16.0,
+          defaultTime: 180,
+          idealGrind: [4.4, 6.0],
+          idealTemp: [91, 96],
+          idealRatio: [15.0, 17.0],
+          idealTime: [155, 210],
+          ratioRange: [10, 20, 0.5],
+          tempRange: [80, 100, 1],
+          timeRange: [90, 300, 5],
+          idealTDS: [1.15, 1.52],
+          tdsPlotRange: [0.8, 2.0],
+        },
+        chemex: {
+          id: 'chemex',
+          nameEn: 'Chemex',
+          nameZh: 'Chemex 壶',
+          defaultDose: 30,
+          defaultRoast: 'light',
+          defaultGrind: 6.2,
+          defaultTemp: 94,
+          defaultRatio: 16.0,
+          defaultTime: 240,
+          idealGrind: [5.5, 7.0],
+          idealTemp: [92, 96],
+          idealRatio: [15.5, 17.0],
+          idealTime: [210, 285],
+          ratioRange: [10, 20, 0.5],
+          tempRange: [80, 100, 1],
+          timeRange: [120, 390, 5],
+          idealTDS: [1.15, 1.52],
+          tdsPlotRange: [0.8, 2.0],
+        },
+        aeroPress: {
+          id: 'aeroPress',
+          nameEn: 'AeroPress',
+          nameZh: '爱乐压',
+          defaultDose: 15,
+          defaultRoast: 'medium',
+          defaultGrind: 4.5,
+          defaultTemp: 90,
+          defaultRatio: 14.0,
+          defaultTime: 120,
+          idealGrind: [3.6, 5.4],
+          idealTemp: [85, 94],
+          idealRatio: [12.0, 16.0],
+          idealTime: [90, 150],
+          ratioRange: [10, 20, 0.5],
+          tempRange: [80, 100, 1],
+          timeRange: [45, 240, 5],
+          idealTDS: [1.15, 1.52],
+          tdsPlotRange: [0.8, 2.0],
+        },
+        frenchPress: {
+          id: 'frenchPress',
+          nameEn: 'French Press',
+          nameZh: '法压壶',
+          defaultDose: 20,
+          defaultRoast: 'medium',
+          defaultGrind: 8.0,
+          defaultTemp: 94,
+          defaultRatio: 15.0,
+          defaultTime: 270,
+          idealGrind: [7.2, 8.8],
+          idealTemp: [92, 96],
+          idealRatio: [14.0, 16.5],
+          idealTime: [240, 360],
+          ratioRange: [10, 20, 0.5],
+          tempRange: [80, 100, 1],
+          timeRange: [120, 480, 10],
+          idealTDS: [1.15, 1.52],
+          tdsPlotRange: [0.8, 2.0],
+        },
+        espresso: {
+          id: 'espresso',
+          nameEn: 'Espresso',
+          nameZh: '意式浓缩',
+          defaultDose: 18,
+          defaultRoast: 'medium',
+          defaultGrind: 2.3,
+          defaultTemp: 93,
+          defaultRatio: 2.0,
+          defaultTime: 29,
+          idealGrind: [1.8, 3.0],
+          idealTemp: [90, 94],
+          idealRatio: [1.8, 2.4],
+          idealTime: [25, 33],
+          ratioRange: [1.2, 3.5, 0.1],
+          tempRange: [84, 98, 1],
+          timeRange: [12, 50, 1],
+          idealTDS: [8.0, 11.2],
+          tdsPlotRange: [5.0, 14.0],
+        },
+        coldBrew: {
+          id: 'coldBrew',
+          nameEn: 'Cold Brew',
+          nameZh: '冷萃',
+          defaultDose: 50,
+          defaultRoast: 'dark',
+          defaultGrind: 9.0,
+          defaultTemp: 20,
+          defaultRatio: 8.0,
+          defaultTime: 50400,
+          idealGrind: [8.2, 9.8],
+          idealTemp: [16, 24],
+          idealRatio: [7.0, 10.0],
+          idealTime: [43200, 57600],
+          ratioRange: [5.0, 14.0, 0.5],
+          tempRange: [4, 28, 1],
+          timeRange: [21600, 86400, 1800],
+          idealTDS: [2.0, 3.2],
+          tdsPlotRange: [1.0, 4.0],
+        },
+      };
+
+      const state = {
+        methodId: 'v60',
+        dose: 15,
+        roast: 'light',
+        grind: 5.2,
+        temp: 94,
+        ratio: 16.0,
+        time: 180,
+      };
+
+      let timerSeconds = 0;
+      let timerRunning = false;
+      let timerHandle = null;
+      let soundEnabled = true;
+      let lastChimedStep = -1;
+
+      function clamp(v, lo, hi) {
+        return Math.min(Math.max(v, lo), hi);
+      }
+
+      function formatTime(sec) {
+        if (sec >= 3600) {
+          const hrs = sec / 3600;
+          return `${hrs % 1 === 0 ? hrs.toFixed(0) : hrs.toFixed(1)}h`;
+        }
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, '0')}`;
+      }
+
+      function grindToMicrons(g) {
+        return Math.round(140 + (g - 1) * 120);
+      }
+
+      // Exact port of BrewSimulationEngine.swift
+      function simulate(st) {
+        const m = METHODS[st.methodId];
+        const midGrind = (m.idealGrind[0] + m.idealGrind[1]) * 0.5;
+        const midTemp = (m.idealTemp[0] + m.idealTemp[1]) * 0.5;
+        const midRatio = (m.idealRatio[0] + m.idealRatio[1]) * 0.5;
+        const midTime = (m.idealTime[0] + m.idealTime[1]) * 0.5;
+
+        const roastOffset = st.roast === 'light' ? -1.15 : st.roast === 'dark' ? 1.45 : 0.0;
+        const grindDelta = (midGrind - st.grind) * (m.id === 'espresso' ? 2.1 : 1.55);
+        const tempScale = m.id === 'coldBrew' ? 0.14 : 0.28;
+        const tempDelta = (st.temp - midTemp) * tempScale;
+        const timeNormDelta = (st.time - midTime) / Math.max(midTime, 1);
+        const timeDelta = timeNormDelta * (m.id === 'espresso' ? 5.8 : 4.2);
+        const ratioNormDelta = (st.ratio - midRatio) / Math.max(midRatio, 1);
+        const ratioEYDelta = ratioNormDelta * (m.id === 'espresso' ? 4.5 : 2.6);
+
+        const ey = clamp(20.0 + roastOffset + grindDelta + tempDelta + timeDelta + ratioEYDelta, 13.5, 26.8);
+
+        let tds;
+        if (m.id === 'espresso') {
+          tds = clamp(ey / Math.max(st.ratio, 0.8), 4.5, 14.5);
+        } else if (m.id === 'coldBrew') {
+          tds = clamp(ey / Math.max(st.ratio - 1.9, 2.5), 1.0, 4.0);
+        } else {
+          tds = clamp(ey / Math.max(st.ratio - 2.0, 5.0), 0.75, 2.15);
+        }
+
+        const isUnderEY = ey < 18.0;
+        const isOverEY = ey > 22.0;
+        const isWeak = tds < m.idealTDS[0];
+        const isStrong = tds > m.idealTDS[1];
+
+        let zone = 'ideal';
+        if (isUnderEY) zone = isWeak ? 'underWeak' : 'underStrong';
+        else if (isOverEY) zone = isWeak ? 'overWeak' : 'overStrong';
+        else if (isWeak) zone = 'balWeak';
+        else if (isStrong) zone = 'balStrong';
+
+        const distEY = Math.abs(ey - 20.0);
+        const sweetness = clamp(0.92 - distEY * 0.11 + (st.roast === 'medium' ? 0.05 : 0), 0.08, 0.98);
+        const roastAcidBase = st.roast === 'light' ? 0.82 : st.roast === 'medium' ? 0.58 : 0.30;
+        const methodAcidMod = m.id === 'coldBrew' ? -0.22 : m.id === 'v60' || m.id === 'chemex' ? 0.08 : 0;
+        const acidity = clamp(roastAcidBase + methodAcidMod + (20.0 - ey) * 0.075, 0.08, 0.98);
+        const roastBitBase = st.roast === 'dark' ? 0.42 : st.roast === 'medium' ? 0.22 : 0.12;
+        const bitterness = clamp(roastBitBase + Math.max(0, ey - 19.5) * 0.14, 0.08, 0.98);
+
+        const bodyBases = { espresso: 0.88, frenchPress: 0.78, coldBrew: 0.72, aeroPress: 0.62, v60: 0.46, chemex: 0.38 };
+        const body = clamp(
+          bodyBases[m.id] + ((midRatio - st.ratio) / Math.max(midRatio, 1)) * 0.35 + (st.roast === 'dark' ? 0.08 : 0),
+          0.08,
+          0.98
+        );
+        const clarityBases = { chemex: 0.92, v60: 0.86, aeroPress: 0.76, coldBrew: 0.66, espresso: 0.58, frenchPress: 0.48 };
+        const clarity = clamp(clarityBases[m.id] - distEY * 0.07 - (st.roast === 'dark' ? 0.12 : 0), 0.08, 0.98);
+
+        const tdsMid = (m.idealTDS[0] + m.idealTDS[1]) * 0.5;
+        const tdsHalf = Math.max((m.idealTDS[1] - m.idealTDS[0]) * 0.5, 0.1);
+        const tdsDev = Math.abs(tds - tdsMid) / tdsHalf;
+        const score = Math.round(clamp(95.0 - distEY * 4.8 - Math.max(0, tdsDev - 0.8) * 5.2, 62, 97));
+
+        return { ey, tds, zone, sweetness, acidity, bitterness, body, clarity, score, m };
+      }
+
+      function getDiagnosis(sim, lang) {
+        const z = sim.zone;
+        const map = {
+          ideal: {
+            pillEn: 'SCA Sweet Spot',
+            pillZh: 'SCA 黄金甜蜜区',
+            cls: 'zone-ideal',
+            headEn: 'Balanced, Sweet & Aromatic',
+            headZh: '风味平衡 · 甜感饱满且干净',
+            textEn: `Extraction (${sim.ey.toFixed(1)}%) and strength (${sim.tds.toFixed(2)}% TDS) sit right inside the specialty target window.`,
+            textZh: `当前萃取率（${sim.ey.toFixed(1)}%）与浓度（${sim.tds.toFixed(2)}% TDS）完美落在精品黄金窗口内。`,
+            fixEn: 'Dial-in complete — lock this recipe in and enjoy!',
+            fixZh: '参数已调校到位，可以直接按下方分段注水开冲！',
+          },
+          underWeak: {
+            pillEn: 'Under-Extracted · Weak',
+            pillZh: '萃取不足 · 偏淡',
+            cls: 'zone-off',
+            headEn: 'Sour, Thin & Watery Cup',
+            headZh: '偏尖酸、口感单薄水感',
+            textEn: 'Too few flavor solubles dissolved before drawdown finished, leaving sharp acidity with hollow sweetness.',
+            textZh: '可溶性风味物质溶出不足，酸感尖锐而缺乏甜感与醇厚度。',
+            fixEn: 'Barista Fix: Grind finer (-0.6), raise water temp +2°C, or tighten ratio toward 1:15.',
+            fixZh: '咖啡师建议：调细研磨（-0.6）、提高水温 2°C，或把水粉比收紧一点。',
+          },
+          underStrong: {
+            pillEn: 'Under-Extracted · Strong',
+            pillZh: '萃取不足 · 偏浓',
+            cls: 'zone-off',
+            headEn: 'Sharp, Salty & Intense',
+            headZh: '刺激尖酸且浓重',
+            textEn: 'High concentration with low extraction emphasizes citric/salty acids before balancing sugars arrive.',
+            textZh: '浓度高但萃取率偏低，前段酸质过强，甜感尚未释放出来。',
+            fixEn: 'Barista Fix: Grind slightly finer and extend contact time or use slightly more water.',
+            fixZh: '咖啡师建议：略微调细研磨并延长萃取时间，或适当放大水粉比。',
+          },
+          overWeak: {
+            pillEn: 'Over-Extracted · Weak',
+            pillZh: '过度萃取 · 偏淡',
+            cls: 'zone-off',
+            headEn: 'Dry, Astringent & Hollow',
+            headZh: '干涩发苦且风味偏薄',
+            textEn: 'Too much water pushed bitter wood/tannin compounds out while diluting overall body.',
+            textZh: '水量过多带出了后段苦涩单宁，同时把整体醇厚度冲淡了。',
+            fixEn: 'Barista Fix: Coarsen grind (+0.6) and shorten ratio so sweetness stays concentrated.',
+            fixZh: '咖啡师建议：调粗研磨（+0.6）并减小水粉比，留住中段甜感。',
+          },
+          overStrong: {
+            pillEn: 'Over-Extracted · Strong',
+            pillZh: '过度萃取 · 偏浓',
+            cls: 'zone-off',
+            headEn: 'Bitter, Heavy & Roasty',
+            headZh: '苦重焦涩 · 尾韵发干',
+            textEn: 'Excess extraction combined with tight ratio amplifies harsh bitterness and dry aftertaste.',
+            textZh: '过萃叠加高浓度，放大了焦苦与干涩余韵。',
+            fixEn: 'Barista Fix: Coarsen grind (+0.7), lower water temperature by 2–3°C, or shorten brew time.',
+            fixZh: '咖啡师建议：调粗研磨（+0.7）、降低水温 2–3°C，或缩短萃取时间。',
+          },
+          balWeak: {
+            pillEn: 'Balanced · Tea-Like',
+            pillZh: '萃取平衡 · 清淡茶感',
+            cls: 'zone-warn',
+            headEn: 'Clean & Delicate, Slightly Light',
+            headZh: '干净清雅 · 浓度略低',
+            textEn: 'Extraction yield is right on target, but a higher water ratio produces a very tea-like body.',
+            textZh: '萃取率处于理想区间，仅因水粉比偏高而呈现偏淡的茶感。',
+            fixEn: 'Barista Fix: Tighten brew ratio by 1 point (e.g. 1:16 → 1:15) for fuller body.',
+            fixZh: '咖啡师建议：将水粉比收紧 1 格（如 1:16 → 1:15）即可提升醇厚度。',
+          },
+          balStrong: {
+            pillEn: 'Balanced · Rich',
+            pillZh: '萃取平衡 · 浓郁饱满',
+            cls: 'zone-warn',
+            headEn: 'Syrupy & Rich, Slightly Intense',
+            headZh: '醇厚浓郁 · 浓度略高',
+            textEn: 'Great extraction sweetness with a dense, punchy strength.',
+            textZh: '甜感与萃取率都很理想，口感偏浓郁厚重。',
+            fixEn: 'Barista Fix: Add a touch more water (widen ratio +1) if you want brighter clarity.',
+            fixZh: '咖啡师建议：若想更明亮清透，可将水粉比放宽 1 格或加少量旁路水。',
+          },
+        };
+        const d = map[z];
+        return {
+          pill: lang === 'zh' ? d.pillZh : d.pillEn,
+          cls: d.cls,
+          head: lang === 'zh' ? d.headZh : d.headEn,
+          text: lang === 'zh' ? d.textZh : d.textEn,
+          fix: lang === 'zh' ? d.fixZh : d.fixEn,
+        };
+      }
+
+      function buildPourPlan(st, lang) {
+        const totalWater = Math.round(st.dose * st.ratio);
+        if (st.methodId === 'espresso') {
+          return [
+            { t: 0, titleEn: 'Pre-Infusion', titleZh: '低压预浸泡', target: Math.round(totalWater * 0.15), unit: 'g' },
+            { t: 6, titleEn: '9-Bar Extraction', titleZh: '9-Bar 稳定萃取', target: Math.round(totalWater * 0.65), unit: 'g' },
+            { t: Math.round(st.time * 0.72), titleEn: 'Blonding & Cut', titleZh: '收尾截断', target: totalWater, unit: 'g' },
+          ];
+        }
+        if (st.methodId === 'coldBrew') {
+          return [
+            { t: 0, titleEn: 'Wet Grounds & Stir', titleZh: '润湿咖啡粉并轻拌', target: Math.round(totalWater * 0.5), unit: 'g' },
+            { t: 30, titleEn: 'Top Up Cold Water', titleZh: '注满冷萃水', target: totalWater, unit: 'g' },
+            { t: 60, titleEn: `Steep ${formatTime(st.time)} & Filter`, titleZh: `冷藏浸泡 ${formatTime(st.time)} 后过滤`, target: totalWater, unit: 'g' },
+          ];
+        }
+        if (st.methodId === 'frenchPress') {
+          return [
+            { t: 0, titleEn: 'Pour All Water', titleZh: '一次性注满热水', target: totalWater, unit: 'g' },
+            { t: 60, titleEn: 'Break Crust Gently', titleZh: '轻破粉壳并撇浮沫', target: totalWater, unit: 'g' },
+            { t: Math.round(st.time * 0.75), titleEn: 'Rest & Settle', titleZh: '静置沉淀细粉', target: totalWater, unit: 'g' },
+            { t: st.time, titleEn: 'Slow Plunge & Serve', titleZh: '缓缓压杆出杯', target: totalWater, unit: 'g' },
+          ];
+        }
+        if (st.methodId === 'aeroPress') {
+          return [
+            { t: 0, titleEn: 'Bloom & Swirl', titleZh: '闷蒸并轻晃均匀', target: Math.round(st.dose * 3), unit: 'g' },
+            { t: 30, titleEn: 'Fill Chamber', titleZh: '注满冲煮水', target: totalWater, unit: 'g' },
+            { t: Math.max(60, st.time - 30), titleEn: 'Gentle 30s Press', titleZh: '匀速 30 秒下压', target: totalWater, unit: 'g' },
+          ];
+        }
+        // V60 & Chemex classic 4-phase pour-over curve
+        const bloom = Math.min(Math.round(st.dose * 3), Math.round(totalWater * 0.28));
+        const p2 = Math.round(totalWater * 0.52);
+        const p3 = Math.round(totalWater * 0.78);
+        return [
+          { t: 0, titleEn: 'Bloom (3× Dose)', titleZh: '闷蒸排气（3 倍粉量）', target: bloom, unit: 'g' },
+          { t: 45, titleEn: 'First Spiral Pour', titleZh: '第一段中心绕圈注水', target: p2, unit: 'g' },
+          { t: Math.round(st.time * 0.48), titleEn: 'Second Pulse Pour', titleZh: '第二段稳定脉冲注水', target: p3, unit: 'g' },
+          { t: Math.round(st.time * 0.70), titleEn: 'Final Pour & Drawdown', titleZh: '收尾注水等待滴滤', target: totalWater, unit: 'g' },
+        ];
+      }
+
+      function playChime() {
+        if (!soundEnabled) return;
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.46);
+        } catch (_) {}
+      }
+
+      function renderControlChart(sim) {
+        const svg = document.getElementById('controlChartSvg');
+        const W = 280, H = 190, padL = 36, padR = 14, padT = 14, padB = 28;
+        const eyMin = 14, eyMax = 26;
+        const [tdsMin, tdsMax] = sim.m.tdsPlotRange;
+
+        const mapX = (ey) => padL + ((clamp(ey, eyMin, eyMax) - eyMin) / (eyMax - eyMin)) * (W - padL - padR);
+        const mapY = (tds) => H - padB - ((clamp(tds, tdsMin, tdsMax) - tdsMin) / (tdsMax - tdsMin)) * (H - padT - padB);
+
+        const boxX = mapX(18);
+        const boxW = mapX(22) - boxX;
+        const boxY = mapY(sim.m.idealTDS[1]);
+        const boxH = mapY(sim.m.idealTDS[0]) - boxY;
+
+        const px = mapX(sim.ey);
+        const py = mapY(sim.tds);
+        const dotColor = sim.zone === 'ideal' ? '#2d5a43' : sim.zone.startsWith('bal') ? '#a66f19' : '#c84b31';
+
+        svg.innerHTML = `
+          <rect x="${padL}" y="${padT}" width="${W - padL - padR}" height="${H - padT - padB}" fill="#fdfbf7" stroke="rgba(28,25,23,0.12)" rx="4"/>
+          <rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" fill="rgba(45,90,67,0.14)" stroke="#2d5a43" stroke-dasharray="3 3" rx="3"/>
+          <text x="${boxX + boxW / 2}" y="${boxY + 12}" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono" fill="#2d5a43" font-weight="600">SWEET SPOT</text>
+          <line x1="${mapX(18)}" y1="${padT}" x2="${mapX(18)}" y2="${H - padB}" stroke="rgba(28,25,23,0.09)" />
+          <line x1="${mapX(22)}" y1="${padT}" x2="${mapX(22)}" y2="${H - padB}" stroke="rgba(28,25,23,0.09)" />
+          <text x="${padL}" y="${H - 8}" font-size="8.5" font-family="JetBrains Mono" fill="#78716c">14% EY</text>
+          <text x="${mapX(20)}" y="${H - 8}" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono" fill="#78716c">20%</text>
+          <text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="8.5" font-family="JetBrains Mono" fill="#78716c">26%</text>
+          <text x="6" y="${padT + 8}" font-size="8" font-family="JetBrains Mono" fill="#78716c">${tdsMax.toFixed(1)}%</text>
+          <text x="6" y="${H - padB}" font-size="8" font-family="JetBrains Mono" fill="#78716c">${tdsMin.toFixed(1)}%</text>
+          <circle cx="${px}" cy="${py}" r="11" fill="${dotColor}" fill-opacity="0.18"/>
+          <circle cx="${px}" cy="${py}" r="5.5" fill="${dotColor}" stroke="#fdfbf7" stroke-width="2"/>
+        `;
+      }
+
+      function renderRadar(sim, lang) {
+        const svg = document.getElementById('radarSvg');
+        const cx = 110, cy = 96, R = 64;
+        const axes = [
+          { val: sim.sweetness, en: 'Sweet', zh: '甜感' },
+          { val: sim.acidity, en: 'Acid', zh: '酸质' },
+          { val: sim.clarity, en: 'Clarity', zh: '干净度' },
+          { val: sim.body, en: 'Body', zh: '醇厚' },
+          { val: sim.bitterness, en: 'Bitter', zh: '苦韵' },
+        ];
+        const pt = (i, r) => {
+          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
+          return [cx + Math.cos(ang) * r, cy + Math.sin(ang) * r];
+        };
+
+        const rings = [0.33, 0.66, 1.0]
+          .map((k) => {
+            const pts = axes.map((_, i) => pt(i, R * k).join(',')).join(' ');
+            return `<polygon points="${pts}" fill="none" stroke="rgba(28,25,23,0.11)" stroke-width="1"/>`;
+          })
+          .join('');
+
+        const spokes = axes
+          .map((a, i) => {
+            const [x, y] = pt(i, R);
+            const [lx, ly] = pt(i, R + 16);
+            return `
+              <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(28,25,23,0.09)" />
+              <text x="${lx}" y="${ly + 3}" text-anchor="middle" font-size="9.5" font-family="Plus Jakarta Sans" font-weight="600" fill="#57534e">${
+                lang === 'zh' ? a.zh : a.en
+              }</text>
+            `;
+          })
+          .join('');
+
+        const polyPts = axes.map((a, i) => pt(i, R * a.val).join(',')).join(' ');
+        svg.innerHTML = `
+          ${rings}
+          ${spokes}
+          <polygon points="${polyPts}" fill="rgba(200,75,49,0.20)" stroke="#c84b31" stroke-width="2"/>
+        `;
+      }
+
+      function renderMethodTabs() {
+        const lang = window.Cinderfolio ? window.Cinderfolio.getLang() : 'en';
+        const wrap = document.getElementById('methodTabs');
+        wrap.innerHTML = Object.values(METHODS)
+          .map(
+            (m) => `
+            <button type="button" class="method-btn ${m.id === state.methodId ? 'active' : ''}" data-method="${m.id}">
+              ${lang === 'zh' ? m.nameZh : m.nameEn}
+            </button>
+          `
+          )
+          .join('');
+
+        wrap.querySelectorAll('.method-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            loadMethodDefaults(btn.dataset.method);
+          });
+        });
+      }
+
+      function loadMethodDefaults(methodId) {
+        const m = METHODS[methodId];
+        state.methodId = methodId;
+        state.dose = m.defaultDose;
+        state.roast = m.defaultRoast;
+        state.grind = m.defaultGrind;
+        state.temp = m.defaultTemp;
+        state.ratio = m.defaultRatio;
+        state.time = m.defaultTime;
+
+        const rSlider = document.getElementById('ratioSlider');
+        rSlider.min = m.ratioRange[0];
+        rSlider.max = m.ratioRange[1];
+        rSlider.step = m.ratioRange[2];
+
+        const tSlider = document.getElementById('tempSlider');
+        tSlider.min = m.tempRange[0];
+        tSlider.max = m.tempRange[1];
+        tSlider.step = m.tempRange[2];
+
+        const tmSlider = document.getElementById('timeSlider');
+        tmSlider.min = m.timeRange[0];
+        tmSlider.max = m.timeRange[1];
+        tmSlider.step = m.timeRange[2];
+
+        resetTimer();
+        syncInputsToState();
+        renderAll();
+      }
+
+      function syncInputsToState() {
+        document.getElementById('doseSlider').value = state.dose;
+        document.getElementById('ratioSlider').value = state.ratio;
+        document.getElementById('grindSlider').value = state.grind;
+        document.getElementById('tempSlider').value = state.temp;
+        document.getElementById('timeSlider').value = state.time;
+        document.querySelectorAll('.roast-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.roast === state.roast);
+        });
+      }
+
+      function renderTimerUI() {
+        const lang = window.Cinderfolio ? window.Cinderfolio.getLang() : 'en';
+        const plan = buildPourPlan(state, lang);
+        const mins = Math.floor(timerSeconds / 60);
+        const secs = timerSeconds % 60;
+        document.getElementById('timerClock').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+        let activeStepIdx = -1;
+        if (timerRunning || timerSeconds > 0) {
+          for (let i = 0; i < plan.length; i++) {
+            if (timerSeconds >= plan[i].t) activeStepIdx = i;
+          }
+        }
+
+        if (timerRunning && activeStepIdx !== lastChimedStep && activeStepIdx >= 0) {
+          lastChimedStep = activeStepIdx;
+          playChime();
+        }
+
+        const phaseLabel = document.getElementById('timerPhaseNow');
+        if (activeStepIdx === -1) {
+          phaseLabel.textContent = lang === 'zh' ? '准备就绪 · 点击开始冲煮' : 'Ready to brew';
+        } else {
+          const cur = plan[activeStepIdx];
+          phaseLabel.textContent = `${lang === 'zh' ? cur.titleZh : cur.titleEn} → ${cur.target}${cur.unit}`;
+        }
+
+        document.getElementById('pourSteps').innerHTML = plan
+          .map((step, i) => {
+            const cls = i === activeStepIdx ? 'active' : activeStepIdx > i ? 'done' : '';
+            return `
+              <div class="pour-step ${cls}">
+                <div class="pour-step-time">${formatTime(step.t)}</div>
+                <div class="pour-step-title">${lang === 'zh' ? step.titleZh : step.titleEn}</div>
+                <div class="pour-step-grams">${lang === 'zh' ? '累计目标' : 'Target'}: ${step.target}${step.unit}</div>
+              </div>
+            `;
+          })
+          .join('');
+
+        const toggleBtn = document.getElementById('timerToggleBtn');
+        toggleBtn.textContent = timerRunning
+          ? lang === 'zh' ? '暂停计时' : 'Pause Timer'
+          : timerSeconds > 0
+          ? lang === 'zh' ? '继续冲煮' : 'Resume Timer'
+          : lang === 'zh' ? '开始冲煮计时' : 'Start Brew Timer';
+
+        document.getElementById('soundToggleBtn').textContent = soundEnabled
+          ? lang === 'zh' ? '提示音：开' : 'Chime: On'
+          : lang === 'zh' ? '提示音：关' : 'Chime: Off';
+      }
+
+      function resetTimer() {
+        clearInterval(timerHandle);
+        timerRunning = false;
+        timerSeconds = 0;
+        lastChimedStep = -1;
+        renderTimerUI();
+      }
+
+      function renderAll() {
+        const lang = window.Cinderfolio ? window.Cinderfolio.getLang() : 'en';
+        renderMethodTabs();
+        const sim = simulate(state);
+        const totalWater = Math.round(state.dose * state.ratio);
+        const tempF = Math.round((state.temp * 9) / 5 + 32);
+
+        document.getElementById('doseDisplay').textContent = `${state.dose}g`;
+        document.getElementById('ratioTileDisplay').textContent = `1:${state.ratio % 1 === 0 ? state.ratio.toFixed(0) : state.ratio.toFixed(1)}`;
+        document.getElementById('yieldTileLabel').textContent =
+          state.methodId === 'espresso'
+            ? lang === 'zh' ? '浓缩液重' : 'YIELD'
+            : lang === 'zh' ? '注水总量' : 'WATER';
+        document.getElementById('waterDisplay').textContent = `${totalWater}g`;
+
+        document.getElementById('doseVal').textContent = `${state.dose} g`;
+        document.getElementById('ratioVal').textContent = `1 : ${state.ratio.toFixed(1)}`;
+        document.getElementById('grindVal').textContent = `${state.grind.toFixed(1)} · ${grindToMicrons(state.grind)} μm`;
+        document.getElementById('tempVal').textContent = `${state.temp}°C / ${tempF}°F`;
+        document.getElementById('timeVal').textContent = formatTime(state.time);
+        const roastLabels = { light: ['Light', '浅烘'], medium: ['Medium', '中烘'], dark: ['Dark', '深烘'] };
+        document.getElementById('roastNote').textContent = roastLabels[state.roast][lang === 'zh' ? 1 : 0];
+
+        document.getElementById('eyVal').textContent = `${sim.ey.toFixed(1)}%`;
+        document.getElementById('tdsVal').textContent = `${sim.tds.toFixed(2)}%`;
+        document.getElementById('cupScore').textContent = sim.score;
+
+        const diag = getDiagnosis(sim, lang);
+        const pill = document.getElementById('zonePill');
+        pill.textContent = diag.pill;
+        pill.className = `zone-pill ${diag.cls}`;
+        document.getElementById('diagHeadline').textContent = diag.head;
+        document.getElementById('diagText').textContent = diag.text;
+        document.getElementById('diagFix').textContent = diag.fix;
+
+        renderControlChart(sim);
+        renderRadar(sim, lang);
+        renderTimerUI();
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const bindSlider = (id, key, parseFn) => {
+          document.getElementById(id).addEventListener('input', (e) => {
+            state[key] = parseFn(e.target.value);
+            renderAll();
+          });
+        };
+        bindSlider('doseSlider', 'dose', Number);
+        bindSlider('ratioSlider', 'ratio', parseFloat);
+        bindSlider('grindSlider', 'grind', parseFloat);
+        bindSlider('tempSlider', 'temp', Number);
+        bindSlider('timeSlider', 'time', Number);
+
+        document.querySelectorAll('.roast-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.roast = btn.dataset.roast;
+            syncInputsToState();
+            renderAll();
+          });
+        });
+
+        document.getElementById('resetPresetBtn').addEventListener('click', () => loadMethodDefaults(state.methodId));
+
+        document.getElementById('timerToggleBtn').addEventListener('click', () => {
+          if (timerRunning) {
+            clearInterval(timerHandle);
+            timerRunning = false;
+          } else {
+            timerRunning = true;
+            if (timerSeconds === 0) playChime();
+            timerHandle = setInterval(() => {
+              timerSeconds++;
+              renderTimerUI();
+            }, 1000);
+          }
+          renderTimerUI();
+        });
+
+        document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          renderTimerUI();
+        });
+
+        document.getElementById('copyRecipeBtn').addEventListener('click', () => {
+          const lang = window.Cinderfolio ? window.Cinderfolio.getLang() : 'en';
+          const sim = simulate(state);
+          const m = METHODS[state.methodId];
+          const totalWater = Math.round(state.dose * state.ratio);
+          const card = `☕ Cinderfolio · BrewCraft Recipe\nMethod: ${m.nameEn} (${state.roast} roast)\nDose: ${state.dose}g → ${totalWater}g (1:${state.ratio.toFixed(1)})\nGrind: ${state.grind.toFixed(1)} (~${grindToMicrons(state.grind)} μm) · Temp: ${state.temp}°C · Time: ${formatTime(state.time)}\nSimulated: EY ${sim.ey.toFixed(1)}% · TDS ${sim.tds.toFixed(2)}% · Score ${sim.score}/100\nhttps://cindywu798.github.io/cinderfolio/tools/brewcraft/`;
+          navigator.clipboard?.writeText(card).then(() => {
+            window.Cinderfolio.showToast(lang === 'zh' ? '已复制手冲配方卡片！' : 'Brew recipe copied to clipboard!');
+          });
+        });
+
+        loadMethodDefaults('v60');
+        if (window.Cinderfolio) {
+          window.Cinderfolio.onLangChange(renderAll);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
